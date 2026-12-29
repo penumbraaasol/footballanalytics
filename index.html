@@ -1,5 +1,72 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Football analytics</title>
-<style>body{margin:0;background:#0d2219;color:#f2f0e8;font:17px/1.6 system-ui,sans-serif;padding:48px max(5vw,16px)}a{color:#f0c24b}h1{font-size:44px;line-height:1.05;margin:0 0 12px}li{margin:10px 0}</style></head>
-<body><h1>Football analytics</h1><p>Interactive football analysis pieces built from free data.</p>
-<ul><li><a href="clasico-2016/site/">Barcelona 1–2 Real Madrid, 2016</a>: animated goal build-ups and a match clock that drives every chart.</li></ul></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football analytics</title>
+<meta name="description" content="Interactive football match analysis built from free event data: animated goal build-ups, expected goals, action values and tracking from broadcast footage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2219;--bg2:#112b20;--ink:#f2f0e8;--mute:#a7b8ad;--line:rgba(242,240,232,.16);--gold:#f0c24b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(16px,4vw,40px)}
+.eyebrow{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 10px}
+h1{font:700 clamp(40px,6vw,68px)/1.02 'Barlow Condensed',sans-serif;margin:0;text-wrap:balance}
+.lede{color:var(--mute);font-size:clamp(17px,1.6vw,19px);margin:18px 0 0;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:clamp(36px,5vw,56px)}
+@media(max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px 24px 22px;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s}
+a.card:hover{transform:translateY(-3px);border-color:rgba(240,194,75,.55);background:#143224}
+a.card:active{transform:translateY(0) scale(.99)}
+a.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.meta{font-size:14px;color:var(--mute)}
+.score{font:700 clamp(30px,3vw,38px)/1.05 'Barlow Condensed',sans-serif;text-wrap:balance}
+.nw{white-space:nowrap}
+.score b{color:var(--gold);font-weight:700}
+.card p{margin:0;color:var(--mute);font-size:16px;text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink)}
+.go{font-weight:600;color:var(--gold);font-size:15px}
+.go::after{content:' →';transition:margin .2s}
+a.card:hover .go::after{margin-left:4px}
+footer{border-top:1px solid var(--line);margin-top:clamp(48px,6vw,72px);padding-top:20px;color:var(--mute);font-size:15px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Football analytics</p>
+  <h1>Match analysis you can play back</h1>
+  <p class="lede">Each piece takes one match apart with free event data and models trained from scratch. Every chart moves with a match clock, every goal can be replayed action by action, and every finding says what happened, why, and what could have changed it.</p>
+
+  <section class="grid">
+    <a class="card" href="arsenal-real-madrid-2026/site/">
+      <span class="meta">Champions League, 9 December 2026</span>
+      <span class="score"><span class="nw">Arsenal 2–4</span> <b>Real Madrid</b></span>
+      <p>Four goals from seven shots, then a second half spent pinned back. Pressing, width, rest defence and our own xG and action‑value models.</p>
+      <span class="tags"><span>XGBoost xG</span><span>VAEP</span><span>Expected Threat</span></span>
+      <span class="go">Open the analysis</span>
+    </a>
+    <a class="card" href="clasico-2016/site/">
+      <span class="meta">La Liga, 2 April 2016</span>
+      <span class="score"><span class="nw">Barcelona 1–2</span> <b>Real Madrid</b></span>
+      <p>Madrid had a third of the ball at the Camp Nou and still won. Animated goal build-ups, the xG race, passing networks and where each side won the ball.</p>
+      <span class="tags"><span>StatsBomb data</span><span>xG</span><span>Passing networks</span></span>
+      <span class="go">Open the analysis</span>
+    </a>
+    <a class="card" href="football-cv/site/">
+      <span class="meta">Computer vision</span>
+      <span class="score">From broadcast footage to <b>tactical replay</b></span>
+      <p>Player and ball tracking from a TV clip turned into a 2D replay with trails, heat maps, team space, possession and player speeds.</p>
+      <span class="tags"><span>YOLO</span><span>ByteTrack</span><span>Homography</span></span>
+      <span class="go">Open the replay</span>
+    </a>
+  </section>
+
+  <footer>Built with Python, pandas, XGBoost, scikit-learn, socceraction, YOLO, OpenCV, JavaScript and SVG. Code on <a href="https://github.com/penumbraaasol/footballanalytics">GitHub</a>.</footer>
+</main>
+</body>
+</html>

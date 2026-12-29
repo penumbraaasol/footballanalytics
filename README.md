@@ -1,9 +1,13 @@
 # Football analytics
 
-Interactive football analysis pieces built from free data. Every chart moves: scrub a match clock, step through goals, hover for details.
+Interactive football match analysis built from free event data. Every chart moves: scrub a match clock, step through goals, hover for details.
+
+**Live site: https://penumbraaasol.github.io/footballanalytics/**
 
 | Piece | What it is |
 |---|---|
+| [Arsenal 2–4 Real Madrid, 2026](arsenal-real-madrid-2026/) | Champions League match analysis: goal build-ups, pressing, width, rest defence, an XGBoost xG model and VAEP action values trained on StatsBomb open data. [Live page](https://penumbraaasol.github.io/footballanalytics/arsenal-real-madrid-2026/site/) |
 | [Barcelona 1–2 Real Madrid, 2016](clasico-2016/) | Event-data match analysis: animated goal build-ups, a match clock that drives the xG race, shot map, passing networks, ball-winning and chance-creation maps, and Expected Threat. [Live page](https://penumbraaasol.github.io/footballanalytics/clasico-2016/site/) |
-| [Broadcast footage to tactical replay](football-cv/) | Computer vision: YOLO detection, ByteTrack, SigLIP team split and a pitch homography turn a TV clip into 2D positions; an interactive pygame viewer replays them with trails, heat maps, team space, ball control, passes and player speeds. |
+| [Broadcast footage to tactical replay](football-cv/) | Computer vision: YOLO detection, ByteTrack, a team split and a pitch homography turn a TV clip into 2D positions, replayed with trails, heat maps, team space, ball control, passes and player speeds. [Live page](https://penumbraaasol.github.io/footballanalytics/football-cv/site/) |
 
+Each page is a single self-contained HTML file in its folder's `site/`, built by that folder's `site/render.py`.

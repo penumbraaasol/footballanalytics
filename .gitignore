@@ -3,3 +3,8 @@ __pycache__/
 *.pkl
 **/data/xt_12x8.json
 .DS_Store
+data/raw/
+**/data/raw/
+**/data/sb/
+*.mp4
+models/

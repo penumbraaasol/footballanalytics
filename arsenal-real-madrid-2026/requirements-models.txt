@@ -1,0 +1,8 @@
+# separate environment: socceraction pins older dependencies
+socceraction==1.5.3
+multimethod<2
+statsbombpy
+scikit-learn
+xgboost
+duckdb
+pyarrow<18
