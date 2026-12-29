@@ -206,4 +206,5 @@ footer{font-size:14px;color:var(--mute)}
 footer p{max-width:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.draw{stroke-dashoffset:0}}
 .built{font-size:14px;line-height:1.5;color:var(--mute);margin:12px 0 0;text-wrap:pretty}
+.built.lead{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .built b{color:var(--ink);font-weight:600}
