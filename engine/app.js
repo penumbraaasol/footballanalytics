@@ -20,7 +20,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const col = t => t === 'rma' ? 'var(--rma)' : 'var(--ars)';
 const txt = t => t === 'rma' ? 'var(--bg)' : '#fff';
 const edge = t => t === 'ars' ? '#fff' : 'var(--bg)';
-const NAME = {ars: 'Arsenal', rma: 'Madrid'}, other = t => t === 'ars' ? 'rma' : 'ars';
+const STORY = JSON.parse(document.getElementById('story').textContent);
+const NAME = D.match.short, FULL = {ars: D.match.home, rma: D.match.away}, other = t => t === 'ars' ? 'rma' : 'ars';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const H1 = D.match.h1, END = D.match.end;
 const fmtMin = t => { if (t <= 45) return `${Math.max(0, Math.ceil(t))}'`; if (t <= H1) return `45+${Math.ceil(t - 45)}'`;
@@ -66,7 +67,7 @@ document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') r
 addEventListener('scroll', () => tip.classList.remove('on'), {passive: true});
 
 // ---------- the wardrobe ----------
-const KIT = {ars: {body: '#e20520', sleeve: '#ffffff', num: '#ffffff'}, rma: {body: '#195c5d', sleeve: '#195c5d', num: '#f2f0e8', trim: '#e9f1ee'}, gk: {body: '#2b3138', sleeve: '#2b3138', num: '#f2f0e8'}};
+const KIT = {...D.match.kit, gk: {body: '#2b3138', sleeve: '#2b3138', num: '#f2f0e8'}};
 const SPOT = {G: [50, 106], RB: [86, 84], 'CD-R': [62, 90], 'CD-L': [38, 90], LB: [14, 84], RM: [64, 68], LM: [36, 68], 'AM-R': [84, 46], AM: [50, 48], 'AM-L': [16, 46], F: [50, 24]};
 const shirtSvg = (k, n, s = 1) => `<g transform="scale(${s})"><path class="outline" d="M-5 -8 L-2 -9.2 Q0 -7.4 2 -9.2 L5 -8 L9.4 -4.6 L7.2 -.6 L5 -2 L5 8.6 L-5 8.6 L-5 -2 L-7.2 -.6 L-9.4 -4.6 Z" fill="${k.body}" stroke="rgba(0,0,0,.35)" stroke-width=".4"/>
   <path d="M-5 -8 L-9.4 -4.6 L-7.2 -.6 L-5 -2 Z M5 -8 L9.4 -4.6 L7.2 -.6 L5 -2 Z" fill="${k.sleeve}"/>${k.trim ? `<path d="M-2 -9.2 Q0 -7.4 2 -9.2" fill="none" stroke="${k.trim}" stroke-width=".7"/><path d="M-9.4 -4.6 L-7.2 -.6 M9.4 -4.6 L7.2 -.6" stroke="${k.trim}" stroke-width=".7"/>` : ''}
@@ -80,7 +81,7 @@ function card(p) {
     : p.onLab ? `On for ${esc(p.for)} at ${esc(p.onLab)}${p.offLab ? `, off at ${esc(p.offLab)}` : ''}` : 'Unused substitute';
   const ph = MD.photo[p.full], ring = p.team === 'ars' ? 'var(--ars)' : '#3f9a9b';
   const face = `<div class="ph" style="border-color:${ring}">${ph ? `<img src="${ph}" alt="${esc(p.full)}">` : `<svg viewBox="-12 -12 24 24">${shirtSvg(kitOf(p), p.num, 1)}</svg>`}</div>`;
-  if (!p.starter && !p.onLab) return `<div class="who">${face}<div><h3>${esc(p.full)}</h3><div class="pos">#${p.num}, ${p.team === 'rma' ? 'Real Madrid' : 'Arsenal'}</div></div></div><p class="mute" style="font-size:15px">${life}.</p>`;
+  if (!p.starter && !p.onLab) return `<div class="who">${face}<div><h3>${esc(p.full)}</h3><div class="pos">#${p.num}, ${FULL[p.team]}</div></div></div><p class="mute" style="font-size:15px">${life}.</p>`;
   const row = (l, v, k, show) => `<div class="st"><span>${l}</span><span>${show ?? v}</span><i><em style="width:${100 * (v || 0) / statMax[k]}%;background:${p.team === 'ars' ? 'var(--ars)' : 'var(--gold)'}"></em></i></div>`;
   return `<div class="who">${face}<div><h3>${esc(p.full)}</h3><div class="pos">#${p.num}, ${esc(p.posName === 'Substitute' ? 'substitute' : p.posName.toLowerCase())}. ${life}${min && !/^Started and played/.test(life) ? ` (${min} minutes)` : min ? `, ${min} minutes` : ''}.</div></div></div>`
     + row('Touches', p.touches, 'touches') + row('Passes completed', p.comp, 'comp', `${p.comp} of ${p.passes}`) + row('Passes into a more advanced area', p.prog, 'prog')
@@ -92,7 +93,7 @@ const boardXY = p => wMode === 'avg' && p.ax != null ? [p.ay / 80 * 100, 118 - p
 function wardrobe(fresh) {
   const team = D.players.filter(p => p.team === wTeam), xi = team.filter(p => p.starter), bench = team.filter(p => !p.starter);
   if (!wSel || wSel.team !== wTeam) wSel = xi.find(p => p.goals) || xi[0];
-  $('wsub').textContent = `${D.forms[wTeam]}, ${D.match.coaches[wTeam]}. ${wTeam === 'rma' ? 'Madrid wore their away kit.' : 'Arsenal in their home kit.'}`;
+  $('wsub').textContent = `${D.forms[wTeam]}, ${D.match.coaches[wTeam]}. ${D.match.kitnote[wTeam]}`;
   const svg = $('wboard');
   if (fresh || !svg.dataset.team || svg.dataset.team !== wTeam) {
     svg.dataset.team = wTeam;
@@ -117,32 +118,7 @@ $('wAvg').addEventListener('click', () => { wMode = 'avg'; setPressed(['wForm', 
 wardrobe(true);
 
 // ---------- goal stepper with a moving ball ----------
-const WHY = [   // what happened, why, how it affected the game, takeaway for Madrid
-  ['Rice lost control just inside Madrid\'s half and Camavinga was on it at once. Mbappé carried it 17 metres, Madrid kept the ball on the left for about 20 seconds, and Diomande pulled it back from the byline for Mbappé to score from the left of the box.',
-   'Arsenal\'s shape was set for attacking when Rice lost it, but Madrid did not rush. They kept the ball until Diomande reached the byline, and defenders running back towards their own goal find a pull-back the hardest pass to deal with.',
-   'Madrid led after 86 seconds, which let them sit deep and wait for counters for the rest of the half.',
-   'Repeat: patience after the regain. Madrid kept the ball for 20 seconds until Diomande reached the byline, and a pull-back to a runner is the hardest ball for a retreating defence.'],
-  ['Diomande cut out Gabriel\'s pass and Madrid kept the ball for 66 seconds, most of it in their own half. Valverde\'s long ball from right-back went over Arsenal\'s press, and Camavinga carried it 26 metres from midfield into the box before squaring for Diomande.',
-   'Madrid\'s patient passing drew Arsenal\'s press forward as a group. When the long ball beat it, nobody was left in midfield to stop the runner from deep.',
-   '2–0 after four minutes. Arsenal now had to chase, which pushed their full-backs higher and set up the losses that followed.',
-   'Repeat: Valverde\'s long ball over a press that had committed forward, and Camavinga running from deep into the space it left, unchallenged for 26 metres.'],
-  ['Güler\'s cross was cleared and Arsenal kept the ball for 45 seconds. It went to the right, across to the left and back to the right before Lewis-Skelly found Ødegaard arriving in the middle of the box.',
-   'The switches dragged Madrid\'s block from side to side, and Ødegaard arrived late into the space that opened. Against a deep block the midfielder arriving behind the ball is the hardest player to pick up.',
-   'Back in it at 1–2, and the clearest sign of the route that worked: switch, then a late runner. Arsenal used it rarely afterwards.',
-   'Fix: the late run. Ødegaard arrived unmarked after two switches of play; the holding midfielder has to track the runner from deep rather than follow the ball.'],
-  ['Hincapié, Arsenal\'s left-back, had gone to Madrid\'s byline and lost the ball trying to beat Valverde. Valverde won it 8 metres from his own goal line and hit it 60 metres into the space Hincapié had left. Mbappé carried it 30 metres, beat the one challenge at the edge of the box and scored, 13 seconds after the tackle.',
-   'Arsenal had nobody covering the space behind their advanced left-back. With Madrid sitting deep, one long pass was enough to put Mbappé against a single defender.',
-   '3–1 after 19 minutes. Arsenal needed three goals in 70 minutes, and Madrid could defend as deep as they liked.',
-   'Repeat: the 60-metre ball into the space behind the advanced full-back the moment the ball is won. Arsenal had nobody covering it, and Mbappé needed 13 seconds.'],
-  ['Rice\'s corner from the right went into the six-yard box and Gyökeres attacked it at the near side. Four seconds and one touch.',
-   'A delivery into the six-yard box leaves the goalkeeper a split-second decision, and Gyökeres got across his marker first.',
-   '2–3 with half-time in sight, and Arsenal on top.',
-   'Fix: the near post at corners. Gyökeres beat his marker to a ball into the six-yard box; a zonal player on the near post and an earlier claim from the goalkeeper take it away. Madrid conceded nine corners.'],
-  ['From Güler\'s corner Madrid had three shots in six seconds. Tchouaméni\'s header missed the target but stayed in play, Mbappé kept it alive, Huijsen\'s shot was blocked and his next touch set up Bellingham\'s volley.',
-   'Arsenal had three chances to get the ball out of the box and took none of them.',
-   'It restored Madrid\'s two-goal lead seconds before half-time and took the momentum out of Arsenal\'s comeback. It was the last goal of the match.',
-   'Repeat: numbers in the box after the first contact. Madrid had three shots in six seconds because they kept attacking the loose ball while Arsenal failed to clear.'],
-];
+const WHY = STORY.why;   // per goal: what happened, why, how it affected the game, takeaway for the client side
 const PV = {Corner: 'takes the corner', 'Free Kick': 'takes the free kick', 'Throw In': 'takes the throw', 'Goal Kick': 'takes the goal kick'};
 let lastStep = null;
 const verb = s => s.type === 'Pass' ? (s.rec ? `${s.set ? (s.set === 'Corner' ? 'corner to' : s.set === 'Throw In' ? 'throws to' : s.set.toLowerCase() + ' to') : (s.height === 'High Pass' ? 'crosses to' : 'passes to')} ${esc(s.rec)}${s.assist ? ' (assist)' : ''}` : (s.set ? PV[s.set] : s.height === 'High Pass' ? 'crosses, and it breaks loose' : 'plays it on, and it breaks loose'))
@@ -180,12 +156,12 @@ function drawGoal(prevSi) {
   const move = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - (1 - k) ** 3;
     b.setAttribute('cx', start[0] + (end[0] - start[0]) * e); b.setAttribute('cy', start[1] + (end[1] - start[1]) * e); if (k < 1) ballAnim = requestAnimationFrame(move); };
   move(t0);
-  $('gtitle').textContent = `${g.minute}' ${g.scorer} for ${g.team === 'rma' ? 'Madrid' : 'Arsenal'}, ${g.secs} second${g.secs === 1 ? '' : 's'} from the start of the move`;
+  $('gtitle').textContent = g.pattern === 'Penalty' ? `${g.minute}' ${g.scorer} for ${NAME[g.team]}, a penalty won ${g.secs} second${g.secs === 1 ? '' : 's'} into the move` : `${g.minute}' ${g.scorer} for ${NAME[g.team]}, ${g.secs} second${g.secs === 1 ? '' : 's'} from the start of the move`;
   $('gwhat').textContent = WHY[gi][0]; setTimeout(() => noWidow($('gfive')), 0); $('gwhy').textContent = WHY[gi][1]; $('geff').textContent = WHY[gi][2]; $('gstop').textContent = WHY[gi][3];
   { const g = D.goals[gi], st = g.steps, xtS = st.reduce((a, q) => a + (q.xt > 0 ? q.xt : 0), 0), np = st.filter(q => q.type === 'Pass' || q.type === 'Cross').length, nc = st.filter(q => q.type === 'Carry').length;
     const si = D.shots.findIndex(q => q.team === g.team && q.out === 'Goal' && Math.abs(q.min - g.tmin) < .02), mo = typeof MO !== 'undefined' ? MO.xg.shots.find(q => q.i === si) : null;
-    $('gev').innerHTML = [[`${g.secs} s`, `from the start of the move to the goal`], [`${st.length}`, `actions: ${np} pass${np === 1 ? '' : 'es'} and ${nc} carr${nc === 1 ? 'y' : 'ies'}`],
-      [xtS.toFixed(2), 'Expected Threat added along the way'], [`${g.xg.toFixed(2)}${mo ? ` v ${mo.ours.toFixed(2)}` : ''}`, `xG, Opta's model${mo ? ' against ours' : ''}, ${g.pattern === 'Regular Play' ? 'open play' : g.pattern.toLowerCase()}`]]
+    $('gev').innerHTML = [[`${g.secs} s`, g.pattern === 'Penalty' ? 'from the start of the move to the foul' : 'from the start of the move to the goal'], [`${st.length}`, `actions: ${np} pass${np === 1 ? '' : 'es'} and ${nc} carr${nc === 1 ? 'y' : 'ies'}`],
+      [xtS.toFixed(2), 'Expected Threat added along the way'], [`${g.xg.toFixed(2)}${mo && mo.opta != null ? ` v ${mo.ours.toFixed(2)}` : ''}`, `xG, ${D.match.xg_source === 'ours' ? 'our model' : `Opta's model${mo ? ' against ours' : ''}`}, ${g.pattern === 'Regular Play' ? 'open play' : g.pattern.toLowerCase()}`]]
       .map(([f, c]) => `<div><b>${esc(f)}</b><span>${esc(c)}</span></div>`).join(''); }
   $('gsteps').innerHTML = st.map((s, i) => `<li data-i="${i}" class="${i < si ? 'on' : i === si ? 'now' : ''}"><span class="t">${esc(s.t)}</span><span>${esc(s.player)} ${verb(s)}${s.xt > 0.005 && i <= si ? `<div class="bar" style="width:${Math.max(4, 100 * s.xt / maxXt)}%"></div>` : ''}</span><span class="v">${s.xt > 0.005 && i <= si ? '+' + s.xt.toFixed(2) : ''}</span></li>`).join('');
   const now = $('gsteps').querySelector('.now'); if (now) { const w = now.closest('.steps-wrap'); w.scrollTop = Math.max(0, now.offsetTop - w.clientHeight + now.offsetHeight + 8); }
@@ -215,8 +191,9 @@ const shotsTo = (t, tm) => D.shots.filter(s => s.min <= t && (!tm || s.team === 
 const goalsTo = (t, tm) => shotsTo(t, tm).filter(s => s.out === 'Goal').length;
 function renderState() {
   $('cmin').textContent = T >= H1 - .05 && T <= H1 + .05 ? 'HT' : fmtMin(T);
-  const ht = T >= H1 - .05 && T < H1 + .3 ? ' Half-time.' : T > H1 ? ' Second half.' : '';
-  $('cstate').innerHTML = `<b><img src="${MD.crest.ars}" alt="">Arsenal ${goalsTo(T, 'ars')}–${goalsTo(T, 'rma')} Real Madrid<img src="${MD.crest.rma}" alt=""></b>${ht}`;
+  const reds = (D.match.reds || []).filter(c => toT(c[2]) <= T), ten = reds.map(c => ` ${NAME[c[0]]} down to ten (${c[1]}, ${c[2]}').`).join('');
+  const ht = (T >= H1 - .05 && T < H1 + .3 ? ' Half-time.' : T > H1 ? ' Second half.' : '') + ten;
+  $('cstate').innerHTML = `<b><img src="${MD.crest.ars}" alt="">${FULL.ars} ${goalsTo(T, 'ars')}–${goalsTo(T, 'rma')} ${FULL.rma}<img src="${MD.crest.rma}" alt=""></b>${ht}`;
 }
 function figs() {
   const pc = tm => D.passes.filter(p => p[0] <= T && p[1] === tm).length;
@@ -234,10 +211,11 @@ const axisMins = (X, H, m) => [0, 15, 30, 45, 60, 75, 90].map(mm => `<text x="${
 function race() {
   const svg = $('race'), W = svg.clientWidth || 800, H = Math.max(240, Math.min(340, W * .4)), m = {l: 36, r: 112, t: 16, b: 30};
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
-  const X = t => m.l + (W - m.l - m.r) * t / END, Y = v => H - m.b - (H - m.t - m.b) * v / 2.2;
+  const X = t => m.l + (W - m.l - m.r) * t / END, YM = Math.max(2.2, ...['ars', 'rma'].map(t => D.shots.filter(s => s.team === t).reduce((a, s) => a + s.xg, 0) * 1.08)),
+    Y = v => H - m.b - (H - m.t - m.b) * v / YM;
   raceGeo = {m, W};
   let o = `<rect x="${X(45)}" y="${m.t}" width="${X(H1) - X(45)}" height="${H - m.t - m.b}" fill="rgba(242,240,232,.05)"/><text x="${(X(45) + X(H1)) / 2}" y="${m.t + 12}" text-anchor="middle" font-size="12" fill="var(--mute)">HT</text>`;
-  [0, .5, 1, 1.5, 2].forEach(v => o += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`);
+  [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4].filter(v => v <= YM).forEach(v => o += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`);
   o += axisMins(X, H, m);
   for (const t of ['ars', 'rma']) {
     const sh = D.shots.filter(s => s.team === t).sort((a, b) => a.min - b.min);
@@ -260,9 +238,9 @@ function terr() {
   const X = t => m.l + (W - m.l - m.r) * t / END;
   terrGeo = {m, W};
   let o = `<rect x="${X(45)}" y="${m.t}" width="${X(H1) - X(45)}" height="${H - m.t - m.b}" fill="rgba(242,240,232,.05)"/><line x1="${m.l}" x2="${W - m.r}" y1="${mid}" y2="${mid}" stroke="var(--pl)"/>`;
-  o += `<text x="${W - m.r + 8}" y="${mid - 12}" font-size="14" fill="var(--ars)" font-weight="600">Arsenal</text><text x="${W - m.r + 8}" y="${mid + 22}" font-size="14" fill="var(--rma)" font-weight="600">Madrid</text>`;
+  o += `<text x="${W - m.r + 8}" y="${mid - 12}" font-size="14" fill="var(--ars)" font-weight="600">${NAME.ars}</text><text x="${W - m.r + 8}" y="${mid + 22}" font-size="14" fill="var(--rma)" font-weight="600">${NAME.rma}</text>`;
   D.momentum.forEach(([t0, a, b]) => { const span = Math.min(5, END - t0), k = Math.max(0, Math.min(1, (T - t0) / span)), x = X(t0) + 1.5, bw = Math.max(2, X(t0 + span) - X(t0) - 3);
-    const tipTxt = `${fmtMin(t0 + .01)} to ${fmtMin(t0 + span)}: Arsenal ${a.toFixed(2)} xT, Madrid ${b.toFixed(2)} xT`;
+    const tipTxt = `${fmtMin(t0 + .01)} to ${fmtMin(t0 + span)}: ${NAME.ars} ${a.toFixed(2)} xT, ${NAME.rma} ${b.toFixed(2)} xT`;
     o += `<rect x="${x}" y="${mid - h * a / mx}" width="${bw}" height="${h * a / mx}" fill="var(--ars)" opacity=".16"/><rect x="${x}" y="${mid}" width="${bw}" height="${h * b / mx}" fill="var(--rma)" opacity=".12"/>`;
     o += `<rect x="${x}" y="${mid - h * a / mx * k}" width="${bw}" height="${h * a / mx * k}" fill="var(--ars)" data-tip="${tipTxt}"/><rect x="${x}" y="${mid}" width="${bw}" height="${h * b / mx * k}" fill="var(--rma)" data-tip="${tipTxt}"/>`; });
   D.shots.filter(s => s.out === 'Goal').forEach(s => { const up = s.team === 'ars';
@@ -270,17 +248,17 @@ function terr() {
   o += axisMins(X, H, m) + `<line x1="${X(T)}" x2="${X(T)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--gold)" stroke-width="1.5"/>`;
   svg.innerHTML = o;
   const upto = D.momentum.filter(b => b[0] + 5 <= T + .01), won = upto.filter(b => b[1] > b[2]).length;
-  $('terrcap').textContent = upto.length ? `By ${fmtMin(T)}, Arsenal added more Expected Threat in ${won} of ${upto.length} five-minute spells. Gold dots are goals.` : 'The first spell is still in progress.';
+  $('terrcap').textContent = upto.length ? `By ${fmtMin(T)}, ${NAME.ars} added more Expected Threat in ${won} of ${upto.length} five-minute spells. Gold dots are goals.` : 'The first spell is still in progress.';
 }
 
 // ---------- losing the ball ----------
-let lTeam = 'ars', lOnlyShot = false, lSel = null;
+let lTeam = (STORY.focus || {}).loss || 'ars', lOnlyShot = false, lSel = null;
 const lossKey = l => l.t + l.player;
 function losses() {
   const L = D.losses.filter(l => l.team === lTeam && l.t <= T), show = L.filter(l => !lOnlyShot || l.shot);
   if (lSel && (lSel.team !== lTeam || lSel.t > T)) lSel = null;
   if (!lSel) lSel = [...L].reverse().find(l => l.goal) || [...L].reverse().find(l => l.shot) || null;
-  let o = defs + lines;
+  let o = defs + lines, lbl = '';
   if (lSel) {   // the other side's move after winning it, drawn in the losing side's frame
     const pts = lSel.path.map(([x, y]) => [120 - x, 80 - y]), oc = col(other(lTeam));
     const sh = lSel.shot && D.shots.filter(q => q.team === other(lTeam) && q.player === lSel.shooter && q.min >= lSel.t - .05).sort((a, b) => a.min - b.min)[0];
@@ -291,12 +269,12 @@ function losses() {
     o += arrow(lSel.x, lSel.y, end[0], end[1], {bend: .14 * Math.sign(lSel.y - 40 || 1), s0: 4.6, s1: lSel.shot ? 2.9 : 1, w: .7, color: `var(--${c})`, draw: true});
     if (lSel.shot) o += `<circle cx="${end[0]}" cy="${end[1]}" r="2.2" fill="${lSel.goal ? 'var(--gold)' : 'none'}" stroke="var(--gold)" stroke-width=".6"/>`;
     const right = end[0] > 60, lx = end[0] + (right ? -4 : 4), ly = Math.max(8, Math.min(74, end[1] + (end[1] < 40 ? 6 : -4)));
-    o += `<text x="${lx}" y="${ly}" text-anchor="${right ? 'end' : 'start'}" font-size="2.9" font-weight="600" fill="var(--ink)" stroke="#123426" stroke-width=".9" paint-order="stroke">${lSel.goal ? `${esc(lSel.shooter)} scores` : lSel.shot ? `${esc(lSel.shooter)} shoots` : 'move ends, no shot'}, ${lSel.secs} s later</text>`;
+    lbl = `<text x="${lx}" y="${ly}" text-anchor="${right ? 'end' : 'start'}" font-size="2.9" font-weight="600" fill="var(--ink)" stroke="#123426" stroke-width=".9" paint-order="stroke">${lSel.goal ? `${esc(lSel.shooter)} scores` : lSel.shot ? `${esc(lSel.shooter)} shoots` : 'move ends, no shot'}, ${lSel.secs} s later</text>`;
     o += `<circle cx="${lSel.x}" cy="${lSel.y}" r="4.2" fill="none" stroke="var(--gold)" stroke-width=".5" class="${calm ? '' : 'pulse'}"/>`;
   }
   show.forEach(l => { const r = l.goal ? 2.1 : l.shot ? 1.8 : 1.3, sel = lSel && lossKey(l) === lossKey(lSel);
     o += `<circle cx="${l.x}" cy="${l.y}" r="${r}" fill="${l.goal ? 'var(--gold)' : l.shot ? 'transparent' : col(lTeam)}" fill-opacity="${l.goal || l.shot ? 1 : .45}" stroke="${l.shot ? 'var(--gold)' : 'var(--bg)'}" stroke-width="${l.shot ? .55 : .25}" data-k="${esc(lossKey(l))}" data-tip="${esc(l.lab)} ${esc(l.player)}: ${esc(l.how)}, ${l.m} m from his own goal" ${sel ? 'style="stroke:#fff;stroke-width:.7"' : ''}/>`; });
-  o += `<text x="2" y="4" font-size="2.8" fill="var(--mute)">${NAME[lTeam]} attacking this way</text>`;
+  o += lbl + `<text x="2" y="4" font-size="2.8" fill="var(--mute)">${NAME[lTeam]} attacking this way</text>`;
   $('lossmap').innerHTML = o;
   $('lossmap').querySelectorAll('[data-k]').forEach(c => c.addEventListener('click', () => { lSel = D.losses.find(l => lossKey(l) === c.dataset.k); losses(); }));
   const r = $('lossread');
@@ -315,7 +293,7 @@ $('lRma').addEventListener('click', () => { lTeam = 'rma'; lSel = null; setPress
 $('lShot').addEventListener('click', () => { lOnlyShot = !lOnlyShot; $('lShot').setAttribute('aria-pressed', lOnlyShot); losses(); });
 
 // ---------- pressure ----------
-let dTeam = 'ars';
+let dTeam = (STORY.focus || {}).press || 'ars';
 const WIN = [[0, 15, "0 to 15'"], [15, 30, "16 to 30'"], [30, H1, "31' to HT"], [H1, H1 + 15, "46 to 60'"], [H1 + 15, H1 + 30, "61 to 75'"], [H1 + 30, END, "76' to the end"]];
 const DEF = ['Tackle', 'Attempted tackle', 'Interception', 'Foul'];
 const ppdaOf = (t, lo, hi) => { const o = D.allp.filter(p => p[1] === other(t) && p[2] < 72 && p[0] >= lo && p[0] < hi).length, d = D.defs.filter(x => x[1] === t && x[3] > 48 && x[0] >= lo && x[0] < hi).length; return {v: o / Math.max(1, d), o, d}; };
@@ -346,6 +324,8 @@ function defmap() {
 }
 $('dArs').addEventListener('click', () => { dTeam = 'ars'; setPressed(['dArs', 'dRma'], 'dArs'); defmap(); });
 $('dRma').addEventListener('click', () => { dTeam = 'rma'; setPressed(['dArs', 'dRma'], 'dRma'); defmap(); });
+if (lTeam === 'rma') setPressed(['lArs', 'lRma'], 'lRma');
+if (dTeam === 'rma') setPressed(['dArs', 'dRma'], 'dRma');
 
 // ---------- forcing turnovers ----------
 const HOWWIN = w => w.type === 'Tackle' ? 'Tackle' : w.type === 'Interception' ? 'Interception' : w.type === 'Claim' ? 'Goalkeeper catch' : 'Loose ball picked up';
@@ -409,8 +389,8 @@ function crossmap() {
   $('crosscap').textContent = `${NAME[cTeam]}: ${C.length} crosses by ${fmtMin(T)}, ${left} from the left and ${C.length - left} from the right; ${okN} reached a teammate.`;
   const ent = t => { const P = D.passes.filter(p => p[1] === t && p[0] <= T && p[4] < 80 && p[6] >= 80), r = [0, 0, 0]; P.forEach(p => r[lane(p[5] + (p[7] - p[5]) * (80 - p[4]) / ((p[6] - p[4]) || 1))]++); return r; };
   const a = ent('ars'), b = ent('rma'), mx = Math.max(1, ...a, ...b);
-  $('lanes').innerHTML = [0, 1, 2].map(l => `<div class="r"><span>Arsenal, ${LANE[l]}</span><span class="track"><span class="fill" style="width:${100 * a[l] / mx}%;background:var(--ars)"></span></span><span class="n">${a[l]}</span></div>`).join('')
-    + [0, 1, 2].map(l => `<div class="r"><span>Madrid, ${LANE[l]}</span><span class="track"><span class="fill" style="width:${100 * b[l] / mx}%;background:var(--rma)"></span></span><span class="n">${b[l]}</span></div>`).join('');
+  $('lanes').innerHTML = [0, 1, 2].map(l => `<div class="r"><span>${NAME.ars}, ${LANE[l]}</span><span class="track"><span class="fill" style="width:${100 * a[l] / mx}%;background:var(--ars)"></span></span><span class="n">${a[l]}</span></div>`).join('')
+    + [0, 1, 2].map(l => `<div class="r"><span>${NAME.rma}, ${LANE[l]}</span><span class="track"><span class="fill" style="width:${100 * b[l] / mx}%;background:var(--rma)"></span></span><span class="n">${b[l]}</span></div>`).join('');
 }
 $('cArs').addEventListener('click', () => { cTeam = 'ars'; setPressed(['cArs', 'cRma'], 'cArs'); crossmap(); });
 $('cRma').addEventListener('click', () => { cTeam = 'rma'; setPressed(['cArs', 'cRma'], 'cRma'); crossmap(); });
@@ -450,7 +430,7 @@ function net(id, t) {
 const setMode = m => { mode = m; setPressed(['mAll', 'm15', 'mH1', 'mH2'], {all: 'mAll', '15': 'm15', h1: 'mH1', h2: 'mH2'}[m] || ''); net('netf', 'ars'); net('netr', 'rma'); };
 
 // ---------- tactical changes ----------
-const SEG = [[0, H1, 'Kick-off to half-time'], [H1, toT(66), "Half-time to 66'"], [toT(66), END, "66' to the end"]];
+const SEG = STORY.segs.map(([a, b, l]) => [a === 'h1' ? H1 : a === 0 ? 0 : toT(a), b === 'h1' ? H1 : b === 'end' ? END : toT(b), l]);
 function segs() {
   const cur = SEG.findIndex(([lo, hi]) => T > lo && T <= hi + .01);
   const met = (t, lo, hi) => { hi = Math.min(hi, T); if (hi <= lo) return null; const mins = hi - lo;
@@ -460,7 +440,7 @@ function segs() {
     return {shots: sh.length, xg: sh.reduce((a, s) => a + s.xg, 0), xt: xt / mins * 10, f3: f3 / mins * 10, cr, ppda: ppdaOf(t, lo, hi).v, dh: dh == null ? null : M(dh)}; };
   const rows = [['Shots', 'shots', v => v], ['Expected goals', 'xg', v => v.toFixed(2)], ['Expected Threat per 10 minutes', 'xt', v => v.toFixed(2)], ['Passes into the final third per 10 minutes', 'f3', v => v.toFixed(1)], ['Crosses', 'cr', v => v], ['Passes allowed per defensive action', 'ppda', v => v.toFixed(1)], ['Median defensive action, metres from own goal', 'dh', v => v == null ? '' : Math.round(v)]];
   const M_ = SEG.map(([lo, hi]) => ({ars: met('ars', lo, hi), rma: met('rma', lo, hi)}));
-  let h = `<thead><tr><th></th>${SEG.map(([, , l], i) => `<th colspan="2" style="text-align:center;${i === cur ? 'color:var(--gold)' : ''}">${l}</th>`).join('')}</tr><tr><th></th>${SEG.map(() => '<th>Arsenal</th><th>Madrid</th>').join('')}</tr></thead><tbody>`;
+  let h = `<thead><tr><th></th>${SEG.map(([, , l], i) => `<th colspan="2" style="text-align:center;${i === cur ? 'color:var(--gold)' : ''}">${l}</th>`).join('')}</tr><tr><th></th>${SEG.map(() => `<th>${NAME.ars}</th><th>${NAME.rma}</th>`).join('')}</tr></thead><tbody>`;
   rows.forEach(([l, k, f]) => { h += `<tr><td>${l}</td>${M_.map((s, i) => ['ars', 'rma'].map(t => `<td class="${t === 'ars' ? 'ars' : ''}" style="${i === cur ? 'background:rgba(240,194,75,.08)' : ''}">${s[t] ? f(s[t][k]) : '<span class="hint">not yet</span>'}</td>`).join('')).join('')}</tr>`; });
   $('segtable').innerHTML = h + '</tbody>';
   $('segbtns').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', mode === 'seg' && segWin && segWin[0] === SEG[i][0]));
@@ -486,11 +466,11 @@ function shotmap() {
       o += `<path d="M${ex} ${l.y} L${t === 'rma' ? Math.min(ex - 1.5, tx + 1) : Math.max(ex + 1.5, tx - 1)} ${l.ly}" fill="none" stroke="var(--gold)" stroke-width=".25" opacity=".8"/>`
         + `<text x="${t === 'rma' ? tx : tx}" y="${l.ly + 1}" text-anchor="${t === 'rma' ? 'end' : 'start'}" font-size="2.7" font-weight="600" fill="var(--ink)" stroke="#123426" stroke-width=".8" paint-order="stroke">${esc(l.t)}</text>`; });
   }
-  o += `<text x="30" y="77" text-anchor="middle" font-size="3.2" fill="var(--ars)" font-weight="700">Arsenal attack this way</text><text x="90" y="77" text-anchor="middle" font-size="3.2" fill="var(--rma)" font-weight="700">Madrid attack this way</text>`;
+  o += `<text x="30" y="77" text-anchor="middle" font-size="3.2" fill="var(--ars)" font-weight="700">${NAME.ars} attack this way</text><text x="90" y="77" text-anchor="middle" font-size="3.2" fill="var(--rma)" font-weight="700">${NAME.rma} attack this way</text>`;
   $('shotmap').innerHTML = o;
   const part = t => { const s = shotsTo(T, t); if (!s.length) return 'no shots yet';
     return `${s.length} shot${s.length > 1 ? 's' : ''}, ${(s.reduce((a, x) => a + x.xg, 0) / s.length).toFixed(3)} xG per shot, ${Math.round(s.reduce((a, x) => a + Math.hypot(M(120 - x.x), (40 - x.y) / .8 * .68), 0) / s.length)} m from goal on average`; };
-  $('shotcap').textContent = `By ${fmtMin(T)}: Arsenal ${part('ars')}; Madrid ${part('rma')}.`;
+  $('shotcap').textContent = `By ${fmtMin(T)}: ${NAME.ars} ${part('ars')}; ${NAME.rma} ${part('rma')}.`;
 }
 const drawn = new Set();
 function chances() {
@@ -518,7 +498,9 @@ function xtRows(id, tm) {
 // ---------- our xG model ----------
 let xgSel = MO.xg.shots.reduce((a, s) => Math.abs(s.ours - s.opta) > Math.abs(a.ours - a.opta) ? s : a).i;
 const pct = v => `${(v * 100).toFixed(v < .1 ? 1 : 0)}%`;
+const HAS_XG = !!document.getElementById('xgplot');
 function xgPlot() {
+  if (!HAS_XG) return;
   const mx = Math.max(...MO.xg.shots.map(s => Math.max(s.ours, s.opta))) * 1.08, P = 12, X = v => P + (97 - P) * v / mx, Y = v => 88 - 85 * v / mx;
   let o = '';
   for (let g = .1; g < mx; g += .1) o += `<line x1="${X(g)}" y1="3" x2="${X(g)}" y2="88" stroke="var(--line)" stroke-width=".25"/><line x1="${P}" y1="${Y(g)}" x2="97" y2="${Y(g)}" stroke="var(--line)" stroke-width=".25"/>`
@@ -533,6 +515,7 @@ function xgPlot() {
   $('xgplot').innerHTML = o;
 }
 function xgBreak() {
+  if (!HAS_XG) return;
   const m = MO.xg.shots.find(q => q.i === xgSel), s = D.shots[m.i];
   $('xgsel').textContent = `${s.lab} ${s.player}, ${OUTW[s.out]}`;
   const top = Math.max(...m.steps.map(q => q[1])) * 1.15, el = $('xgsteps');
@@ -544,9 +527,10 @@ function xgBreak() {
     + `<div class="r"><span>Opta xG</span><span class="track"><span class="seg" style="left:0;width:${100 * m.opta / top}%;background:rgba(242,240,232,.35)"></span></span><span class="n">${m.opta.toFixed(2)}</span></div>`;
   const tot = t => { const q = MO.xg.shots.filter(z => D.shots[z.i].team === t && D.shots[z.i].min <= T); return [q.reduce((a, z) => a + z.ours, 0), q.reduce((a, z) => a + z.opta, 0)]; };
   const [ao, ap] = tot('ars'), [ro, rp] = tot('rma');
-  $('xgcap').textContent = `By ${fmtMin(T)}: Arsenal ${ao.toFixed(2)} on our model and ${ap.toFixed(2)} on Opta's; Madrid ${ro.toFixed(2)} and ${rp.toFixed(2)}.`;
+  $('xgcap').textContent = `By ${fmtMin(T)}: ${NAME.ars} ${ao.toFixed(2)} on our model and ${ap.toFixed(2)} on Opta's; ${NAME.rma} ${ro.toFixed(2)} and ${rp.toFixed(2)}.`;
 }
 function xgCal() {
+  if (!HAS_XG) return;
   let o = `<rect x="10" y="2" width="88" height="88" fill="none" stroke="var(--line)" stroke-width=".5"/><line x1="10" y1="90" x2="98" y2="2" stroke="var(--mute)" stroke-width=".5" stroke-dasharray="2 1.5"/>`;
   const mx = Math.max(...MO.xg.test.calibration.map(c => Math.max(c[0], c[1]))) * 1.05, X = v => 10 + 88 * v / mx, Y = v => 90 - 88 * v / mx;
   o += `<path d="${MO.xg.test.calibration.map((c, k) => `${k ? 'L' : 'M'}${X(c[0])} ${Y(c[1])}`).join('')}" fill="none" stroke="var(--gold)" stroke-width="1"/>`;
@@ -556,7 +540,7 @@ function xgCal() {
   const t = MO.xg.test;
   $('xgtest').innerHTML = `Tested on ${t.shots.toLocaleString('en')} shots from matches it never saw. Points near the dashed line mean a shot rated 20% went in about 20% of the time. Log loss ${t.ours.logloss.toFixed(3)} against ${t.statsbomb.logloss.toFixed(3)} for StatsBomb's own model, which also knows where every defender and the goalkeeper stood (lower is better).`;
 }
-$('xgplot').addEventListener('click', e => { const g = e.target.closest('.xgd'); if (!g) return; xgSel = +g.dataset.i; xgPlot(); xgBreak(); });
+if (HAS_XG) $('xgplot').addEventListener('click', e => { const g = e.target.closest('.xgd'); if (!g) return; xgSel = +g.dataset.i; xgPlot(); xgBreak(); });
 
 // ---------- VAEP ----------
 const VA = MO.vaep.actions;   // [t, lab, team, player, label, result, x0, y0, x1, y1, value, offence, defence]

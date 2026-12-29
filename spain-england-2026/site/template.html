@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spain 2–3 England match analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>__CSS__</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Sections">
+  <a href="#top">Line-ups</a><a href="#goals">The goals</a><a href="#numbers">Numbers</a><a href="#momentum">Momentum</a><a href="#losses">Losing the ball</a><a href="#pressure">Pressure</a><a href="#regains">Forcing turnovers</a><a href="#lines">Through the lines</a><a href="#width">Width</a><a href="#shape">Shape</a><a href="#changes">Tactical changes</a><a href="#shots">Shots and chances</a><a href="#vaep">Action values</a><a href="#verdict">Verdict</a>
+</nav>
+<div class="clock" role="group" aria-label="Match clock">
+ <div class="in">
+  <button class="go" id="cplay">Play</button>
+  <span class="min" id="cmin">90+4'</span>
+  <button class="stp" id="cback" aria-label="Back one minute">−1'</button>
+  <input type="range" id="ct" min="0" max="97" step="0.25" value="97" aria-label="Match time">
+  <button class="stp" id="cfwd" aria-label="Forward one minute">+1'</button>
+  <span class="state" id="cstate"></span>
+ </div>
+</div>
+
+<section class="band" id="top">
+ <div class="wrap top">
+  <div>
+   <div class="spec"><span class="spec-l">Built in Python</span><div><i>Modelling</i>XGBoost, scikit-learn, socceraction (VAEP)</div><div><i>Data</i>pandas, statsbombpy, DuckDB, PyArrow</div><div><i>Graphics</i>JavaScript, SVG, Pillow</div></div>
+   <div class="kicker"><img data-crest="ucl" alt="UEFA Nations League"><span>Nations League, 15 November 2026, Riyadh Air Metropolitano, Madrid</span></div>
+   <div class="board" id="board" aria-label="Final score: Spain 2, England 3">
+    <div class="club"><img data-crest="ars" alt="Spain crest"><strong>Spain</strong><ul data-team="ars"></ul></div>
+    <div class="mid"><b>2 – 3</b><span>Full time</span></div>
+    <div class="club"><img data-crest="rma" alt="England crest"><strong>England</strong><ul data-team="rma"></ul></div>
+   </div>
+   <h1>Three goals either side of half-time, then 35 minutes with ten men</h1>
+   <p class="lede">England won 3–2 in Madrid with nine shots to Spain's 23. Kane's penalty just before half-time, then Konsa's header from a corner and a 19-second move finished by Ben White, put them 3–0 up after 57 minutes. Anderson's red card, and the penalty that came with it on 63 minutes, turned the rest of the night into a defence of the box: Spain had 19 shots and 2.45 xG against ten men, scored twice and could not find a third. This report sets out how England built the lead, how they protected it, and what to take into the next meeting.</p>
+   <div class="facts"><div><b>3 of 9</b><span>England shots that were goals; Spain needed 23 for two</span></div><div><b>1.60 v 0.31</b><span>expected goals before half-time, England against Spain</span></div><div><b>19 v 1</b><span>shots after the red card, Spain against England</span></div></div>
+  </div>
+  <div class="wardrobe" aria-label="Starting line-ups">
+   <div class="head">
+    <div class="tabs" role="group" aria-label="Choose a team" style="margin:0"><button id="wArs" aria-pressed="true"><img class="sw" data-crest="ars" alt="">Spain</button><button id="wRma" aria-pressed="false"><img class="sw" data-crest="rma" alt="">England</button></div>
+    <div class="tabs" role="group" aria-label="Shirt positions" style="margin:0"><button id="wForm" aria-pressed="true">Line-up</button><button id="wAvg" aria-pressed="false">Where they played</button></div>
+   </div>
+   <p class="sub" id="wsub"></p>
+   <div class="wgrid">
+    <svg id="wboard" viewBox="0 0 100 120" role="img" aria-label="Starting eleven in formation" style="background:#123426;border-radius:8px"></svg>
+    <div class="card" id="wcard" aria-live="polite"></div>
+   </div>
+   <div class="rail"><div class="hangers" id="wbench" role="list" aria-label="Substitutes"></div></div>
+   <p class="cap" id="wcap" style="margin-top:6px">Starting line-ups and substitutes, with each player's figures for the match.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="goals">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Goal build-ups</div><h2>Every goal came from a set piece or a turnover</h2></div>
+  <p class="mute">England's goals came from a break that won a penalty, a corner and a regain in their own half; both of Spain's came straight from England losing the ball. Each line is one action, and the yellow bar is the Expected Threat it added.</p></div>
+  <div class="tabs" id="gtabs" role="group" aria-label="Choose a goal"></div>
+  <div class="goalgrid">
+   <div>
+    <svg class="pitch" id="gpitch" viewBox="-3 -3 126 86" role="img" aria-label="Pitch showing the selected goal's build-up"></svg>
+    <div class="ctrl">
+      <button id="prev" aria-label="Previous action">Back</button>
+      <button id="play">Play move</button>
+      <button id="next" aria-label="Next action">Next</button>
+      <span class="count" id="gcount"></span>
+    </div>
+    <div class="key"><span><i style="background:var(--ink)"></i>Pass</span><span><i style="border:2px dashed var(--ink);background:transparent"></i>Carry</span><span><i style="background:var(--gold)"></i>Shot</span><span>The scoring side always attacks to the right</span></div>
+   </div>
+   <div>
+    <h3 id="gtitle"></h3>
+    <div class="steps-wrap" style="margin-top:12px"><ol class="steps" id="gsteps"></ol></div>
+   </div>
+  </div>
+  <div class="five" id="gfive"><div><h3><span>1</span>What happened</h3><p id="gwhat"></p></div><div><h3><span>2</span>Why it happened</h3><p id="gwhy"></p></div><div><h3><span>3</span>The evidence</h3><div class="facts" id="gev"></div></div><div><h3><span>4</span>How it affected the game</h3><p id="geff"></p></div><div><h3><span>5</span>For England</h3><p id="gstop"></p></div></div>
+ </div>
+</section>
+
+<section class="band" id="numbers">
+ <div class="wrap">
+  <div class="sec-head"><h2>Spain had the ball; England had the better chances</h2>
+  <p class="mute">Spain first, England second. Figures follow the match clock; the bottom row is the full match.</p></div>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band alt" id="momentum">
+ <div class="wrap">
+  <div class="sec-head"><h2>England's chances came first; Spain's came after the red card</h2>
+  <p class="mute">England produced 1.60 xG before half-time and Spain 0.31; after the red card it turned around, 2.45 to 0.01. Top: cumulative expected goals. Bottom: Expected Threat added in each five-minute spell, Spain above the line and England below.</p></div>
+  <svg id="race" role="img" aria-label="Cumulative xG for both teams" style="touch-action:pan-y"></svg>
+  <svg id="terr" role="img" aria-label="Expected Threat added by each team in five-minute spells" style="touch-action:pan-y;margin-top:26px"></svg>
+  <p class="cap" id="terrcap"></p>
+   <div class="sowhat three"><div><h3>What happened</h3><p>While it was eleven against eleven, England had the better of the chances: 1.99 xG to Spain's 0.31 up to the red card, Kane's penalty included. After it, Spain had 19 shots and England one.</p></div><div><h3>Why</h3><p>England pressed high in the first half and broke quickly when they won the ball. Down to ten, they dropped into their own box and Spain pushed everyone forward.</p></div><div><h3>For England</h3><p>The first hour is the template: compact without the ball, direct with it. The last half-hour shows the cost of losing a player; a forward who can hold the ball up would give the back line time to breathe.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>9 of 19</b><span>five-minute spells in which Spain added more Expected Threat</span></div><div><b>1.99 v 0.31</b><span>xG up to the red card, England against Spain</span></div><div><b>2.45 v 0.01</b><span>xG after the red card, Spain against England</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="losses">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Ball losses</div><h2>England lost the ball deep, and both Spanish goals came from it</h2></div>
+  <div><p class="mute">England lost the ball 57 times, 24 of them in their own third, and those 24 led to five Spanish shots. Both Spanish goals followed an England loss. Gold rings mark losses that led to a shot by the other side; filled gold dots led to a goal.</p></div></div>
+  <div class="mode" role="group" aria-label="Whose ball losses"><button id="lArs" aria-pressed="true">Spain losing it</button><button id="lRma" aria-pressed="false">England losing it</button><button id="lShot" aria-pressed="false">Only those that led to a shot</button></div>
+  <div class="wide-narrow">
+   <div><svg class="pitch" id="lossmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of ball losses"></svg>
+    <div class="readout" id="lossread" aria-live="polite"></div></div>
+   <div><h3>Where the ball was lost</h3><div class="rows" id="lossz" style="margin-top:10px"></div>
+    <h3 style="margin-top:24px">How it was lost</h3><div class="rows" id="lossh" style="margin-top:10px"></div></div>
+  </div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>England lost the ball 57 times, 24 in their own third; Spain lost it 53 times, mostly in midfield and in England's half. Both Spanish goals followed an England loss, one about 30 metres from goal and one in midfield. England's third goal came from Yamal losing control in England's half.</p></div><div><h3>Why</h3><p>With 36% of the ball, England often won it deep and tried to play out. Spain's best moments came from pressing those first passes: a poor touch was their most common trigger for winning the ball back.</p></div><div><h3>For England</h3><p>Fewer passes in the own third when Spain press. A clearance into the channel or out of play costs territory, not goals; the move behind Oyarzabal's penalty began with England playing back towards their own goal after a free kick near halfway.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>24</b><span>England losses in their own third, which led to five Spanish shots</span></div><div><b>2 of 2</b><span>Spanish goals that followed an England loss</span></div><div><b>57 v 53</b><span>ball losses, England against Spain</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="pressure">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Pressing</div><h2>England pressed high for 45 minutes, then defended their own box</h2></div>
+  <div><p class="mute">England's median defensive action was 59 metres from their own goal in the first half and 28 after it, and in the opening 15 minutes they allowed only 7.2 passes per defensive action. Spain pressed in spells. Left: passes allowed per defensive action by spell; lower means more pressing. Right: where each defensive action happened, first half faded.</p></div></div>
+  <div class="two">
+   <div><svg id="ppda" role="img" aria-label="PPDA by spell for both teams"></svg></div>
+   <div><div class="mode" role="group" aria-label="Whose defensive actions"><button id="dArs" aria-pressed="true">Spain defending</button><button id="dRma" aria-pressed="false">England defending</button></div>
+    <svg class="pitch" id="defmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of defensive actions"></svg><p class="cap" id="defcap"></p></div>
+  </div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>England pressed far higher than Spain in the first half: a median defensive action 59 metres from their own goal against Spain's 46, and 7.2 passes allowed per action in the first 15 minutes. After the break, and above all after the red card, they dropped to 28 metres and allowed 32 to 35 passes per action.</p></div><div><h3>Why</h3><p>The high press suited eleven against eleven and a plan built on turnovers. With ten men there were not enough players to press and still cover the box.</p></div><div><h3>For England</h3><p>The first-half press is worth keeping: it held Spain to four shots and 0.31 xG before the break. After the red card, short pressing spells on Spain's centre-backs, rather than none at all, would have stopped Spain building at will.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>59 m → 28 m</b><span>height of England's median defensive action, first half then second</span></div><div><b>7.2</b><span>passes England allowed per defensive action in the first 15 minutes</span></div><div><b>4</b><span>Spain shots in the first half</span></div><div><b>32.0</b><span>passes England allowed per action from 76 minutes</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="regains">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Ball recoveries</div><h2>England won the ball deep and scored twice from it</h2></div>
+  <div><p class="mute">Spain won the ball back a median 35 metres from their own goal, England 28. Seven England regains ended in a shot, and two of them led to goals: the move behind Kane's penalty and White's finish. Gold marks a regain that led to a shot; the dashed line is the median.</p></div></div>
+  <div class="two">
+   <figure style="margin:0"><h3>Spain</h3><svg class="pitch" id="winf" viewBox="-3 -3 126 86" role="img" aria-label="Where Spain won the ball" style="margin-top:10px"></svg><p class="cap" id="winfc"></p><div class="rows" id="winfh"></div></figure>
+   <figure style="margin:0"><h3>England</h3><svg class="pitch" id="winr" viewBox="-3 -3 126 86" role="img" aria-label="Where England won the ball" style="margin-top:10px"></svg><p class="cap" id="winrc"></p><div class="rows" id="winrh"></div></figure>
+  </div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>England's regains came deep, a median 28 metres from their own goal, but seven led to a shot and two to goals. Spain won the ball back faster as the match went on, a median 16 seconds after losing it in the first half and 10 in the second, while England's time rose from 22 to 34 seconds.</p></div><div><h3>Why</h3><p>England defended in a block and broke the moment they won it. Spain counter-pressed to keep England pinned in their own half.</p></div><div><h3>For England</h3><p>The quick first pass after a regain produced the first and third goals: Quansah's clearance for the penalty and his pass to Rogers for White's goal. When Spain counter-press, the release into the channel is the pass to look for.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>28 m</b><span>median distance from England's goal of their regains; Spain's was 35 m</span></div><div><b>7 of 57</b><span>England regains that led to a shot, two of them to goals</span></div><div><b>16 s → 10 s</b><span>Spain's median time to win the ball back, first half then second</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="lines">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Playing through the lines</div><h2>Spain found the space between the lines only after the break</h2></div>
+  <div><p class="mute">Spain passed into the final third 39 times, 11 through the centre, and received the ball between England's lines 22 times after half-time against two before it. England reached the final third 20 times. Arrows are sized by completed open-play passes through the left, centre and right of each third.</p></div></div>
+  <div class="mode" role="group" aria-label="Which team"><button id="tArs" aria-pressed="true">Spain</button><button id="tRma" aria-pressed="false">England</button></div>
+  <div class="wide-narrow">
+   <svg class="pitch" id="linemap" viewBox="-3 -3 126 86" role="img" aria-label="Passes between thirds of the pitch"></svg>
+   <div><div class="rows" id="linerows"></div><h3 style="margin-top:22px">Most passes into a more advanced third</h3><div class="rows" id="lineplayers" style="margin-top:10px"></div></div>
+  </div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>In the first half England's block kept Spain out of the space between their lines: two receptions there. After the break Spain found it 22 times, Pedri five times and Baena four, as England dropped deeper and then lost a player.</p></div><div><h3>Why</h3><p>The first-half press left Spain little time to pick a pass into midfield. Deeper, and with ten men, England could no longer close the gap between their midfield and defence.</p></div><div><h3>For England</h3><p>With ten men, keeping the midfield line close to the defence, even at the cost of width, would shrink the space Pedri and Baena used. In possession, England's long passes found a teammate 25 times out of 55, which is the route to keep when the middle is crowded.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>2 → 22</b><span>Spain receptions between England's lines, first half then second</span></div><div><b>11 of 39</b><span>Spain passes into the final third through the centre</span></div><div><b>25 of 55</b><span>England passes of 30 metres or more that were completed</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="width">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Width</div><h2>Spain attacked down Yamal's side; England held the middle</h2></div>
+  <div><p class="mute">21 of Spain's 39 completed passes into the final third came down their right, where Porro and Yamal combined 25 times. Left: every cross, gold where it reached a teammate. Right: completed passes into the final third by lane.</p></div></div>
+  <div class="mode" role="group" aria-label="Which team's crosses"><button id="cArs" aria-pressed="true">Spain crosses</button><button id="cRma" aria-pressed="false">England crosses</button></div>
+  <div class="wide-narrow">
+   <svg class="pitch" id="crossmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of crosses"></svg>
+   <div><h3>Into the final third, by lane</h3><div class="rows" id="lanes" style="margin-top:10px"></div><p class="cap" id="crosscap"></p></div>
+  </div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>Spain overloaded their right: 21 of 39 entries into the final third, with Porro and Yamal the busiest passing pair on the pitch at 25 passes. They crossed 12 times and found a teammate with four. England's left-back Hall, on that side, was their highest-rated player by action value.</p></div><div><h3>Why</h3><p>Yamal is Spain's main creator, with 0.82 Expected Threat, the most on the pitch, and Spain built their attack around getting him the ball one against one.</p></div><div><h3>For England</h3><p>Hall held up well, but Yamal still created more than anyone. Doubling up on him with the wide midfielder and showing him down the line rather than inside is worth preparing for the next meeting.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>21 of 39</b><span>Spain entries into the final third down their right</span></div><div><b>25</b><span>passes between Porro and Yamal, the busiest pair on the pitch</span></div><div><b>4 of 12</b><span>Spain crosses that found a teammate; England's were 4 of 13</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="shape">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Team shape</div><h2>Spain pushed 10 metres higher after the break; England fell back</h2></div>
+  <div><p class="mute">Spain's average height on the ball rose from 49 to 59 metres after half-time and England's fell from 48 to 41. England's defensive actions spanned only about 21 metres across the pitch all night. Each player sits at the average position of his passes and receptions, sized by passes made, with lines joining regular passing pairs.</p></div></div>
+  <div class="mode" role="group" aria-label="Time window"><button id="mAll" aria-pressed="true">Kick-off to clock</button><button id="m15" aria-pressed="false">Last 15 minutes</button><button id="mH1" aria-pressed="false">First half</button><button id="mH2" aria-pressed="false">Second half</button></div>
+  <div class="two">
+   <figure style="margin:0"><h3>Spain</h3><svg class="pitch" id="netf" viewBox="-3 -3 126 86" role="img" aria-label="Spain passing network" style="margin-top:10px"></svg><p class="cap" id="netfc"></p></figure>
+   <figure style="margin:0"><h3>England</h3><svg class="pitch" id="netr" viewBox="-3 -3 126 86" role="img" aria-label="England passing network" style="margin-top:10px"></svg><p class="cap" id="netrc"></p></figure>
+  </div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>England's block was narrow from the start, its defensive actions spread across about 21 metres, which pushed Spain wide. After half-time, and above all after the red card, it dropped deeper: England's average height on the ball fell from 48 to 41 metres while Spain's rose from 49 to 59.</p></div><div><h3>Why</h3><p>Protecting a lead, and then playing with ten, England gave up territory to keep numbers in and around their box.</p></div><div><h3>For England</h3><p>Narrow and compact worked: Spain had 0.31 xG in the first half. The deeper the block sat after the red card, the more Spain could shoot from the edge of the box; holding the line a few metres higher would keep those shots further out.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>48 m → 41 m</b><span>England's average height on the ball, first half then second</span></div><div><b>49 m → 59 m</b><span>Spain's average height on the ball</span></div><div><b>21 m</b><span>width of England's defensive actions, estimated from where they made them</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="changes">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Tactical changes</div><h2>Spain changed three players at half-time; England waited until the 78th minute</h2></div>
+  <p class="mute">De la Fuente made three changes at half-time and brought on Williams at 72; Tuchel's first change came at 78 minutes, 15 after the red card. Each column is one phase of the match.</p></div>
+  <div class="mode" role="group" aria-label="Choose a period" id="segbtns"></div>
+  <div class="tscroll"><table class="seg" id="segtable"></table></div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>Spain's half-time changes, Pedri, Fermín and Huijsen, did not bring chances straight away: no Spanish shot between the break and the red card. The red card did: 19 shots and 2.45 xG in the last 35 minutes, and Williams scored three minutes after coming on.</p></div><div><h3>Why</h3><p>Tuchel kept his shape after the red card rather than reorganising at once. The changes that came were Lewis-Skelly for Kane, then Calvert-Lewin, Spence and Burn.</p></div><div><h3>For England</h3><p>An earlier change after the red card, a midfielder for a forward, could have restored the midfield line before Spain's spell of pressure. Spain scored 12 minutes after the dismissal.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>0</b><span>Spain shots between half-time and the red card</span></div><div><b>19 v 1</b><span>shots after the red card, Spain against England</span></div><div><b>15 min</b><span>between the red card and England's first substitution</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="shots">
+ <div class="wrap">
+  <div class="sec-head"><h2>England took fewer shots, from closer in</h2>
+  <p class="mute">England shot from an average of 13 metres, Spain from 17; England's nine shots were worth 0.22 xG each and Spain's 23 worth 0.12. Circles are sized by xG; filled circles were on target and ringed circles are goals.</p></div>
+  <svg class="pitch" id="shotmap" viewBox="-3 -3 126 86" role="img" aria-label="Shot map for both teams"></svg>
+  <p class="cap" id="shotcap"></p>
+  <div class="two" style="margin-top:34px">
+   <figure style="margin:0"><h3>Passes that led to a shot</h3><svg class="pitch" id="chmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of passes that led to shots" style="margin-top:10px"></svg><div class="key"><span><i style="background:var(--ars)"></i>Spain, attacking left</span><span><i style="background:var(--rma)"></i>England, attacking right</span><span><i style="background:var(--gold)"></i>Assist for a goal</span></div></figure>
+   <figure style="margin:0"><h3>Expected Threat added, England</h3><div class="rows" id="xtr" style="margin-top:10px"></div><h3 style="margin-top:26px">Expected Threat added, Spain</h3><div class="rows" id="xtf" style="margin-top:10px"></div></figure>
+  </div>
+   <div class="sowhat three"><div><h3>What happened</h3><p>Nine shots and three goals against 23 shots and two. Leaving out the penalties, England's eight shots were worth 1.24 xG and Spain's 22 worth 2.00.</p></div><div><h3>Why</h3><p>England's shots came from a break, a corner and a quick counter; Spain's from sustained pressure against a deep block, many from the edge of a crowded box.</p></div><div><h3>For England</h3><p>The finishing will not repeat every week: three goals from 2.00 xG. The chance profile will. The first-half plan produced 1.60 xG from six shots, and that is what to build on.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>3 of 9</b><span>England shots that were goals</span></div><div><b>0.22 v 0.12</b><span>xG per shot, England against Spain</span></div><div><b>13 m v 17 m</b><span>average shot distance, England against Spain</span></div></div></details>
+ </div>
+</section>
+
+
+<section class="band" id="vaep">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Every action valued</div><h2>Leave the goals out and Hall was England's most valuable player</h2></div>
+  <div><p class="mute">VAEP values every action by how much it raised the team's chance of scoring, minus its chance of conceding, using models trained on 1.18 million actions from 575 matches. Values leave shots out unless stated, to isolate how chances were created.</p></div></div>
+  <div class="mode" role="group" aria-label="Which players"><button id="vBoth" aria-pressed="true">Both teams</button><button id="vArs" aria-pressed="false">Spain</button><button id="vRma" aria-pressed="false">England</button><span style="width:14px"></span><button id="vTot" aria-pressed="true">Total</button><button id="v90" aria-pressed="false">Per 90 minutes</button><span style="width:14px"></span><button id="vWith" aria-pressed="false">Shots included</button><button id="vNo" aria-pressed="true">Shots left out</button></div>
+  <div class="wide-narrow">
+   <div><svg class="pitch" id="vmap" viewBox="-3 -3 126 86" role="img" aria-label="The selected player's actions, coloured by value"></svg>
+    <div class="key"><span><i style="background:var(--gold)"></i>Added value</span><span><i style="background:#8d9a92"></i>Lost value</span><span>Thicker means more</span></div><p class="cap" id="vcap"></p></div>
+   <div><div class="rows vr" id="vrows"></div></div>
+  </div>
+  <div class="two" style="margin-top:30px">
+   <div><h3>The most valuable actions</h3><div class="chips" id="vtop" style="margin-top:10px"></div></div>
+   <div><h3>The most costly actions</h3><div class="chips" id="vlow" style="margin-top:10px"></div></div>
+  </div>
+  <div class="sowhat three"><div><h3>What happened</h3><p>Without shots, Yamal was the most valuable player on the pitch at +0.53. For England, Hall (+0.28), Kane (+0.20) and Bellingham (+0.20) led. Anderson's foul for the penalty and red card was the costliest action of the match at −0.67.</p></div><div><h3>Why</h3><p>Yamal created from the right across 90 actions. Hall's value came from defending that side and playing forward, Kane's from linking the counters, and Bellingham's from the pass and dribble that built the third goal.</p></div><div><h3>For England</h3><p>Hall and Kane carried the plan. The costliest moment was avoidable: Anderson's foul came from a loss about 30 metres from goal, so the fix sits with the pass before it as much as with the challenge.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>+0.53</b><span>Yamal's value without shots, the most on the pitch</span></div><div><b>+0.28</b><span>Hall, England's highest</span></div><div><b>−0.67</b><span>Anderson's foul for the penalty and red card, the costliest action of the match</span></div></div></details>
+
+ </div>
+</section>
+
+<section class="band" id="verdict">
+ <div class="wrap">
+  <h2>The verdict</h2>
+  <div class="five"><div><h3><span>1</span>What happened</h3><p>England won 3–2 in Madrid with nine shots. A penalty before half-time and two goals in four minutes after it put them 3–0 up, and they held on for 35 minutes with ten men after Anderson's red card.</p></div><div><h3><span>2</span>Why it happened</h3><p>England's high first-half press and direct breaks gave them the better chances while it was eleven against eleven. After the red card, Spain had the ball in England's half almost without pause.</p></div><div><h3><span>3</span>The evidence</h3><div class="facts"><div><b>1.99 v 0.31</b><span>xG up to the red card, England against Spain</span></div><div><b>19 v 1</b><span>shots after the red card</span></div><div><b>24</b><span>England losses in their own third</span></div><div><b>2 of 2</b><span>Spanish goals that followed an England loss</span></div></div></div><div><h3><span>4</span>How it affected the game</h3><p>The red card turned a comfortable lead into a siege, and the three-goal cushion was what carried England through it.</p></div><div><h3><span>5</span>Recommendations</h3><ol class="reclist"><li><span>1</span><div><b>Keep the first-half press.</b> England held Spain to four shots and 0.31 xG before the break by pressing high, a median 59 metres from their own goal. It is the platform the result was built on.</div></li><li><span>2</span><div><b>Play out with less risk.</b> England lost the ball 24 times in their own third, and both Spanish goals followed a loss. A clearance or a pass into the channel when pressed costs territory, not goals.</div></li><li><span>3</span><div><b>A plan for Yamal.</b> Spain sent 21 of their 39 final-third entries down his side and he created more than anyone. A second defender on him, showing him down the line, is worth preparing.</div></li><li><span>4</span><div><b>React faster to a red card.</b> England's first change came 15 minutes after Anderson's dismissal, and Spain scored in that time. An earlier switch to a holding midfielder in front of the back four could restore the shape sooner.</div></li></ol></div></div>
+ </div>
+</section>
+
+<div id="tip" role="status"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script id="media" type="application/json">__MEDIA__</script>
+<script id="models" type="application/json">__MODELS__</script>
+<script id="story" type="application/json">{"why": [["Laporte's cross from inside England's half was cleared by Quansah, and England broke at once: Rogers and Anderson moved the ball forward and Cubarsí conceded a penalty with a foul in the box. After a delay for Cucurella's injury, Kane scored on 45 minutes.", "Spain had a centre-back high in the attack when the cross was cleared, which left Cubarsí facing the break with little cover. England's first passes after the clearance went forward, not sideways.", "England went in 1–0 up with the better of the first half behind them: 1.60 xG to Spain's 0.31.", "Repeat: the forward pass straight after a clearance. Spain commit their centre-backs to the attack, and the space behind them is there at once."], ["Rice's corner, Konsa's header from very close range. Eight minutes into the second half, against a Spain side that had made three changes at the break.", "Rice's delivery reached Konsa in front of goal, and Konsa won the first contact from very close range.", "2–0, and Spain had still not had a shot in the second half.", "Repeat: Rice on set pieces. With 36% of the ball, England's dead balls are a main source of chances, and his delivery made the most of this one."], ["Simón claimed a cross and Spain played out, but the ball broke loose from Yamal in England's half and Quansah picked it up. Rogers carried and beat his man, Kane moved it on and Bellingham's pass found White in the centre of the box, 19 seconds after the regain.", "Spain had pushed up to play out, so the loss came with their shape open. England went the length of the pitch with six passes, a carry and a dribble.", "3–0 after 57 minutes. That margin is what carried England through the rest of the night.", "Repeat: the run from full-back. White arrived in the centre of the box from right-back while Spain's midfield was running back."], ["From a free kick near halfway England played backwards, Anderson to Rice to Quansah, and Yamal dispossessed Quansah about 30 metres from goal. The ball broke to Yamal in the box, Anderson fouled him and was sent off, and Oyarzabal scored the penalty.", "England passed backwards into pressure with Spain pushing on, and when Quansah lost it the defence was facing its own goal.", "Ten men and 3–1, with more than half an hour left including stoppage time. Spain had 19 shots from the red card on.", "Stop: the backward pass under pressure in the own half. A free kick near halfway is a chance to go long and let the team reset."], ["Pedri tackled Gordon just inside Spain's half, Fermín found Yamal on the right, and Yamal's pass put Williams in the centre of the box, three minutes after he came on. Five seconds from the tackle to the goal.", "With ten men England had few players behind the ball when Gordon lost it, and Yamal had space on the right to pick the pass.", "3–2 with 20 minutes left. Spain took 14 more shots, worth 1.04 xG, and did not score again.", "Stop: running into a tackle in midfield with ten men. A simple pass or a ball into the channel keeps the shape intact."]], "segs": [[0, "h1", "Kick-off to half-time"], ["h1", 63, "Half-time to the red card"], [63, "end", "Ten men, 63' to the end"]], "focus": {"loss": "rma", "press": "rma"}}</script>
+<script>__JS__</script>
+</body>
+</html>

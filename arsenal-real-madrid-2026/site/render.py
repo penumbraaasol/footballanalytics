@@ -4,9 +4,9 @@ root = Path(__file__).resolve().parent.parent
 
 
 def page():
-    """The template with its stylesheet and script inlined, so the built page is one self-contained file."""
-    site = root / 'site'
-    return (site / 'template.html').read_text().replace('__CSS__', (site / 'style.css').read_text()).replace('__JS__', (site / 'app.js').read_text())
+    """The template with the shared engine's stylesheet and script inlined, so the built page is one self-contained file."""
+    eng = root.parent / 'engine'
+    return (root / 'site/template.html').read_text().replace('__CSS__', (eng / 'style.css').read_text()).replace('__JS__', (eng / 'app.js').read_text())
 
 
 data = (root / 'data/arsenal_real_madrid_2026.json').read_text().replace('</', '<\\/')

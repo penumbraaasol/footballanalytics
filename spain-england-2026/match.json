@@ -1,0 +1,69 @@
+{
+ "slug": "spain-england-2026",
+ "league": "uefa.nations",
+ "event": 401861175,
+ "dir": "data/raw",
+ "out": "data/spain_england_2026.json",
+ "teams": {
+  "164": "ars",
+  "448": "rma"
+ },
+ "lineup_prefix": {
+  "ars": "spa",
+  "rma": "eng"
+ },
+ "short": {
+  "Lamine Yamal": "Yamal",
+  "Nico Williams": "Williams",
+  "Fermín López": "Fermín",
+  "Dominic Calvert-Lewin": "Calvert-Lewin",
+  "Myles Lewis-Skelly": "Lewis-Skelly",
+  "Morgan Rogers": "Rogers",
+  "Pedri": "Pedri"
+ },
+ "match": {
+  "date": "2026-11-15",
+  "home": "Spain",
+  "away": "England",
+  "score": [
+   2,
+   3
+  ],
+  "venue": "Riyadh Air Metropolitano",
+  "competition": "Nations League, league phase",
+  "coaches": {
+   "ars": "Luis de la Fuente",
+   "rma": "Thomas Tuchel"
+  },
+  "short": {
+   "ars": "Spain",
+   "rma": "England"
+  },
+  "kit": {
+   "ars": {
+    "body": "#c8102e",
+    "sleeve": "#c8102e",
+    "num": "#f6c400"
+   },
+   "rma": {
+    "body": "#f4f4f0",
+    "sleeve": "#f4f4f0",
+    "num": "#14284b",
+    "trim": "#14284b"
+   }
+  },
+  "kitnote": {
+   "ars": "Spain in their home red.",
+   "rma": "England in white."
+  },
+  "reds": [
+   [
+    "rma",
+    "Anderson",
+    63
+   ]
+  ]
+ },
+ "models": "data/spain_england_2026_models.json",
+ "media": "data/spain_england_2026_media.json"
+}
