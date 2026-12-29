@@ -110,12 +110,12 @@ ol.steps .v{font-size:14px}
 .five h3 span{font-size:13px;color:var(--bg);background:var(--gold);border-radius:50%;width:21px;height:21px;display:inline-grid;place-items:center;flex:0 0 auto;font-variant-numeric:tabular-nums}
 .five p{margin:0;font-size:16px;max-width:none}
 .five ul{margin:0;padding-left:18px;font-size:15.5px;max-width:78ch}.five li{margin:3px 0}
-.recs-h{margin:34px 0 12px;font-size:22px}
-.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.recs>div{background:rgba(242,240,232,.04);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px}
-.recs span{font:700 14px 'Barlow Condensed',sans-serif;color:var(--gold);letter-spacing:.06em}
-.recs b{display:block;font:700 22px/1.15 'Barlow Condensed',sans-serif;margin:2px 0 6px;text-wrap:balance}
-.recs p{margin:0;font-size:15px;color:var(--mute);text-wrap:pretty}
+.reclist{list-style:none;margin:0;padding:0;font-size:16px}
+.reclist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;padding:0 0 12px}
+.reclist li+li{border-top:1px solid var(--line);padding-top:12px}
+.reclist span{font:700 18px/1.5 'Barlow Condensed',sans-serif;color:var(--gold)}
+.reclist div{text-wrap:pretty}
+.reclist b{color:var(--ink);font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
 .facts>div{background:rgba(242,240,232,.04);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .facts b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:30px;line-height:1.05;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -451,9 +451,8 @@ footer p{max-width:none}
 <section class="band" id="verdict">
  <div class="wrap">
   <h2>The verdict</h2>
-  <div class="five"><div><h3><span>1</span>What happened</h3><p>Madrid won 4–2 with four goals from seven first-half shots, then held a two-goal lead through a second half Arsenal dominated without a shot on target.</p></div><div><h3><span>2</span>Why it happened</h3><p>Arsenal lost the ball in midfield with their full-backs high, and Madrid's plan was built for exactly that: sit deep, win it, find Mbappé. Once ahead, Madrid's block was compact enough to push Arsenal wide.</p></div><div><h3><span>3</span>The evidence</h3><div class="facts"><div><b>3 of 4</b><span>Madrid goals that followed an Arsenal loss, all in the first 19 minutes</span></div><div><b>0.39</b><span>Madrid's xG after Arsenal's half-time press</span></div><div><b>39 of 46</b><span>Arsenal entries into the final third down a flank</span></div><div><b>1.22 v 0.94</b><span>Mbappé's value without shots against Arsenal's whole team</span></div></div></div><div><h3><span>4</span>How it affected the game</h3><p>The first 19 minutes decided it. After that, Arsenal pushed against a lead with a plan, crossing, that suited Madrid.</p></div><div><h3><span>5</span>Recommendations</h3><p>Keep the immediate forward pass after a regain, Mbappé as the outlet, and a compact block that forces crosses. Fix the late runner from midfield, the near post at corners, and the 45 minutes after half-time without any relief from pressure.</p></div></div>
- <h3 class="recs-h">Priorities for the staff</h3><div class="recs"><div><span>1</span><b>Keep the transition</b><p>Three of four goals came within seconds of an Arsenal loss. Mbappé added +1.22 without shots; the first pass after a regain should look for him.</p></div><div><span>2</span><b>Track the late runner</b><p>Arsenal's only open-play goal came from Ødegaard arriving unmarked after two switches. The holding midfielder follows the runner, not the ball.</p></div><div><span>3</span><b>Defend the near post</b><p>Nine corners conceded and a near-post goal. A zonal player on the near post and an earlier claim from the goalkeeper close it.</p></div><div><span>4</span><b>Relieve the pressure</b><p>0.39 xG after half-time and 17 shots conceded. Short pressing spells on Arsenal's restarts give the block rest and the counter room.</p></div></div>
-</div>
+  <div class="five"><div><h3><span>1</span>What happened</h3><p>Madrid won 4–2 with four goals from seven first-half shots, then held a two-goal lead through a second half Arsenal dominated without a shot on target.</p></div><div><h3><span>2</span>Why it happened</h3><p>Arsenal lost the ball in midfield with their full-backs high, and Madrid's plan was built for exactly that: sit deep, win it, find Mbappé. Once ahead, Madrid's block was compact enough to push Arsenal wide.</p></div><div><h3><span>3</span>The evidence</h3><div class="facts"><div><b>3 of 4</b><span>Madrid goals that followed an Arsenal loss, all in the first 19 minutes</span></div><div><b>0.39</b><span>Madrid's xG after Arsenal's half-time press</span></div><div><b>39 of 46</b><span>Arsenal entries into the final third down a flank</span></div><div><b>1.22 v 0.94</b><span>Mbappé's value without shots against Arsenal's whole team</span></div></div></div><div><h3><span>4</span>How it affected the game</h3><p>The first 19 minutes decided it. After that, Arsenal pushed against a lead with a plan, crossing, that suited Madrid.</p></div><div><h3><span>5</span>Recommendations</h3><ol class="reclist"><li><span>1</span><div><b>Build on the transition.</b> Three of the four goals came within seconds of an Arsenal loss, and Mbappé added +1.22 without shots. Looking for him with the first pass after a regain remains the most productive route.</div></li><li><span>2</span><div><b>The late runner from midfield.</b> Arsenal's only open-play goal came from Ødegaard arriving unmarked after two switches of play. Asking the holding midfielder to follow that runner, rather than the ball, would close the space.</div></li><li><span>3</span><div><b>The near post at corners.</b> Arsenal won nine corners and scored from one at the near post. A zonal player there, with the goalkeeper coming for the ball earlier, is worth reviewing.</div></li><li><span>4</span><div><b>Relief after half-time.</b> Madrid produced 0.39 xG after the break and conceded 17 shots in the match. Short pressing spells on Arsenal's restarts could give the back line a rest and open space for the counter.</div></li></ol></div></div>
+ </div>
 </section>
 
 <section class="band alt" id="method">
@@ -471,7 +470,7 @@ footer p{max-width:none}
 const D = JSON.parse(document.getElementById('data').textContent);
 const MO = JSON.parse(document.getElementById('models').textContent);
 // keep the last two words of a text block together, so no line ends with a single word
-window.noWidow = root => (root || document).querySelectorAll('p, h2, h3, .facts span, .lede, figcaption').forEach(el => {
+window.noWidow = root => (root || document).querySelectorAll('p, h2, h3, .facts span, .lede, figcaption, .reclist div').forEach(el => {
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null, n; while (n = w.nextNode()) if (n.data.trim()) last = n;
   if (!last) return; const t = last.data.replace(/\s+$/, ''), i = t.lastIndexOf(' ');
   if (i > 0 && t.length - i < 16) last.data = t.slice(0, i) + '\u00a0' + t.slice(i + 1) + last.data.slice(t.length); });
