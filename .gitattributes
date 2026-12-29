@@ -1,0 +1,2 @@
+# Built pages bundle their data and images; keep them out of the language stats
+*/site/index.html linguist-generated=true

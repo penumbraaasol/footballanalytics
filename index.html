@@ -32,8 +32,9 @@ a.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .go{font-weight:600;color:var(--gold);font-size:15px}
 .go::after{content:' →';transition:margin .2s}
 a.card:hover .go::after{margin-left:4px}
-footer{border-top:1px solid var(--line);margin-top:clamp(48px,6vw,72px);padding-top:20px;color:var(--mute);font-size:15px}
-footer a{color:var(--ink)}
+.built{font-size:15px;color:var(--mute);margin:14px 0 0}
+.built b{color:var(--ink);font-weight:600}
+.built a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -41,6 +42,7 @@ footer a{color:var(--ink)}
   <p class="eyebrow">Football analytics</p>
   <h1>Match analysis you can play back</h1>
   <p class="lede">Match reports built from event data and models trained from scratch. Each one traces every goal action by action, measures pressing, width, shape and transitions, and closes with recommendations for the coaching staff.</p>
+  <p class="built"><b>Built with</b> Python, pandas, XGBoost, scikit-learn, socceraction, YOLO, OpenCV, JavaScript and SVG. Source code on <a href="https://github.com/penumbraaasol/footballanalytics">GitHub</a>.</p>
 
   <section class="grid">
     <a class="card" href="arsenal-real-madrid-2026/site/">
@@ -66,7 +68,6 @@ footer a{color:var(--ink)}
     </a>
   </section>
 
-  <footer>Built with Python, pandas, XGBoost, scikit-learn, socceraction, YOLO, OpenCV, JavaScript and SVG. Code on <a href="https://github.com/penumbraaasol/footballanalytics">GitHub</a>.</footer>
 </main>
 </body>
 </html>

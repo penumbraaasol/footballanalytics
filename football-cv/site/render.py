@@ -5,6 +5,14 @@
 import json, sys
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
+
+
+def page():
+    """The template with its stylesheet and script inlined, so the built page is one self-contained file."""
+    site = root / 'site'
+    return (site / 'template.html').read_text().replace('__CSS__', (site / 'style.css').read_text()).replace('__JS__', (site / 'app.js').read_text())
+
+
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 back = sys.argv[sys.argv.index('--back') + 1] if '--back' in sys.argv else ''
 args = [a for a in args if a != back]
@@ -17,6 +25,6 @@ for a in args:
     clips.append(w)
 data = json.dumps(clips, separators=(',', ':')).replace('</', '<\\/')
 link = f'<a href="{back}">Match analysis: Arsenal 2–4 Real Madrid</a>' if back else ''
-html = (root / 'site/template.html').read_text().replace('__DATA__', data).replace('__BACKLINK__', link)
+html = page().replace('__DATA__', data).replace('__BACKLINK__', link)
 (root / 'site/index.html').write_text(html)
 print('wrote site/index.html', round(len(html) / 1024), 'KB')
