@@ -215,7 +215,10 @@ footer{font-size:14px;color:var(--mute)}
 footer p{max-width:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.draw{stroke-dashoffset:0}}
 .built{font-size:14px;line-height:1.5;color:var(--mute);margin:12px 0 0;text-wrap:pretty}
-.built.lead{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.built.lead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px;padding:12px 14px;border:1px solid rgba(240,194,75,.35);border-radius:12px;background:rgba(240,194,75,.06)}
+.bw{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.chips-t{display:flex;flex-wrap:wrap;gap:6px}
+.chips-t span{font-size:13.5px;font-weight:600;color:var(--ink);background:rgba(242,240,232,.08);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .built b{color:var(--ink);font-weight:600}
 </style>
 </head>
@@ -237,7 +240,7 @@ footer p{max-width:none}
 <section class="band" id="top">
  <div class="wrap top">
   <div>
-   <p class="built lead"><b>Built with</b> Python, pandas, XGBoost, scikit-learn, socceraction (VAEP), statsbombpy, DuckDB, PyArrow, Pillow, JavaScript and SVG.</p>
+   <div class="built lead"><span class="bw">Built with</span><span class="chips-t"><span>Python</span><span>pandas</span><span>XGBoost</span><span>scikit-learn</span><span>socceraction (VAEP)</span><span>statsbombpy</span><span>DuckDB</span><span>PyArrow</span><span>Pillow</span><span>JavaScript</span><span>SVG</span></span></div>
    <div class="kicker"><img data-crest="ucl" alt="UEFA Champions League"><span>Champions League league phase, 9 December 2026, Emirates Stadium</span></div>
    <div class="board" id="board" aria-label="Final score: Arsenal 2, Real Madrid 4">
     <div class="club"><img data-crest="ars" alt="Arsenal crest"><strong>Arsenal</strong><ul data-team="ars"></ul></div>
