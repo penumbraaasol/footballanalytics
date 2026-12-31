@@ -1,6 +1,6 @@
 # Argentina 3–3 France, 18 December 2022
 
-World Cup final at the Lusail Stadium, won by Argentina 4–2 on penalties. An independent match analysis built from StatsBomb's open event data. [Live page](https://penumbraaasol.github.io/footballanalytics/argentina-france-2022/site/)
+World Cup final at the Lusail Stadium, won by Argentina 4–2 on penalties. Match analysis built from StatsBomb's open event data. [Live page](https://penumbraaasol.github.io/footballanalytics/argentina-france-2022/site/)
 
 Argentina led 2–0 for 44 minutes through Messi's penalty and a ten-second counter finished by Di María, and France did not have a shot until the 68th minute. After Di María went off on 64 minutes France's threat more than doubled; Mbappé scored twice in under two minutes, Messi restored the lead in extra time and Mbappé's second penalty took the final to a shoot-out. The report covers the six goals step by step, the press, ball losses and regains, play through the lines, width, shape, the phases of the match including extra time, shots, and every action valued with VAEP, and ends with recommendations.
 
