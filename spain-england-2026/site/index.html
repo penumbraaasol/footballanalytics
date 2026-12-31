@@ -382,14 +382,14 @@ footer p{max-width:none}
 
 <section class="band alt" id="shape">
  <div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">Team shape</div><h2>Spain pushed 10 metres higher after the break; England fell back</h2></div>
-  <div><p class="mute">Spain's average height on the ball rose from 49 to 59 metres after half-time and England's fell from 48 to 41. England's defensive actions spanned only about 21 metres across the pitch all night. Each player sits at the average position of his passes and receptions, sized by passes made, with lines joining regular passing pairs.</p></div></div>
+  <div class="sec-head"><div><div class="eyebrow">Team shape</div><h2>Spain pushed 11 metres higher after the break; England fell back</h2></div>
+  <div><p class="mute">Spain's average height on the ball rose from 52 to 63 metres after half-time and England's fell from 52 to 44. England's defensive actions spanned only about 21 metres across the pitch all night. Each player sits at the average position of his passes and receptions, sized by passes made, with lines joining regular passing pairs.</p></div></div>
   <div class="mode" role="group" aria-label="Time window"><button id="mAll" aria-pressed="true">Kick-off to clock</button><button id="m15" aria-pressed="false">Last 15 minutes</button><button id="mH1" aria-pressed="false">First half</button><button id="mH2" aria-pressed="false">Second half</button></div>
   <div class="two">
    <figure style="margin:0"><h3>Spain</h3><svg class="pitch" id="netf" viewBox="-3 -3 126 86" role="img" aria-label="Spain passing network" style="margin-top:10px"></svg><p class="cap" id="netfc"></p></figure>
    <figure style="margin:0"><h3>England</h3><svg class="pitch" id="netr" viewBox="-3 -3 126 86" role="img" aria-label="England passing network" style="margin-top:10px"></svg><p class="cap" id="netrc"></p></figure>
   </div>
-  <div class="sowhat three"><div><h3>What happened</h3><p>England's block was narrow from the start, its defensive actions spread across about 21 metres, which pushed Spain wide. After half-time, and above all after the red card, it dropped deeper: England's average height on the ball fell from 48 to 41 metres while Spain's rose from 49 to 59.</p></div><div><h3>Why</h3><p>Protecting a lead, and then playing with ten, England gave up territory to keep numbers in and around their box.</p></div><div><h3>For England</h3><p>Narrow and compact worked: Spain had 0.31 xG in the first half. The deeper the block sat after the red card, the more Spain could shoot from the edge of the box; holding the line a few metres higher would keep those shots further out.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>48 m → 41 m</b><span>England's average height on the ball, first half then second</span></div><div><b>49 m → 59 m</b><span>Spain's average height on the ball</span></div><div><b>21 m</b><span>width of England's defensive actions, estimated from where they made them</span></div></div></details>
+  <div class="sowhat three"><div><h3>What happened</h3><p>England's block was narrow from the start, its defensive actions spread across about 21 metres, which pushed Spain wide. After half-time, and above all after the red card, it dropped deeper: England's average height on the ball fell from 52 to 44 metres while Spain's rose from 52 to 63.</p></div><div><h3>Why</h3><p>Protecting a lead, and then playing with ten, England gave up territory to keep numbers in and around their box.</p></div><div><h3>For England</h3><p>Narrow and compact worked: Spain had 0.31 xG in the first half. The deeper the block sat after the red card, the more Spain could shoot from the edge of the box; holding the line a few metres higher would keep those shots further out.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>52 m → 44 m</b><span>England's average height on the ball, first half then second</span></div><div><b>52 m → 63 m</b><span>Spain's average height on the ball</span></div><div><b>21 m</b><span>width of England's defensive actions, estimated from where they made them</span></div></div></details>
  </div>
 </section>
 
@@ -470,15 +470,20 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
     ul.innerHTML = [...by].map(([n, m]) => `<li>${BALL}<span>${esc(n)} <em>${m.join(', ')}</em></span></li>`).join(''); });
 }
 const col = t => t === 'rma' ? 'var(--rma)' : 'var(--ars)';
-const txt = t => t === 'rma' ? 'var(--bg)' : '#fff';
+const txt = t => t === 'rma' ? 'var(--bg)' : 'var(--ars-ink, #fff)';
 const edge = t => t === 'ars' ? '#fff' : 'var(--bg)';
 const STORY = JSON.parse(document.getElementById('story').textContent);
 const NAME = D.match.short, FULL = {ars: D.match.home, rma: D.match.away}, other = t => t === 'ars' ? 'rma' : 'ars';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const H1 = D.match.h1, END = D.match.end;
-const fmtMin = t => { if (t <= 45) return `${Math.max(0, Math.ceil(t))}'`; if (t <= H1) return `45+${Math.ceil(t - 45)}'`;
-  const m = t - H1 + 45; return m <= 90 ? `${Math.ceil(m)}'` : `90+${Math.ceil(m - 90)}'`; };
-const toT = m => m <= 45 ? m : H1 + m - 45;
+// periods on one continuous clock: [start on the clock, the minute it starts at, its nominal length]; extra time adds two
+const PER = D.match.periods || [[0, 0, 45], [H1, 45, 45]], ET = PER.length > 2, FULLM = PER[PER.length - 1][1] + PER[PER.length - 1][2];
+const perOf = t => { let k = 0; PER.forEach((p, j) => { if (j && t > p[0]) k = j; }); return k; };
+const fmtMin = t => { const [s0, b, l] = PER[perOf(t)], m = t - s0; return m <= l ? `${Math.max(0, Math.ceil(b + m))}'` : `${b + l}+${Math.ceil(m - l)}'`; };
+const toT = m => { let k = 0; PER.forEach((p, j) => { if (j && m > p[1]) k = j; }); return PER[k][0] + m - PER[k][1]; };
+// the stoppage-time bands between periods, shaded on the timelines
+const stopBands = (X, top, hgt, lab) => PER.slice(0, -1).map((p, j) => { const a = p[0] + p[2], b = PER[j + 1][0];
+  return `<rect x="${X(a)}" y="${top}" width="${Math.max(0, X(b) - X(a))}" height="${hgt}" fill="rgba(242,240,232,.05)"/>` + (lab ? `<text x="${(X(a) + X(b)) / 2}" y="${top + 12}" text-anchor="middle" font-size="12" fill="var(--mute)">${j ? `${p[1] + p[2]}+` : 'HT'}</text>` : ''); }).join('');
 const M = x => x / 1.2 * 1.05;             // pitch units to metres along the length
 const third = x => x < 40 ? 0 : x < 80 ? 1 : 2, lane = y => y < 80 / 3 ? 0 : y < 160 / 3 ? 1 : 2;
 const LANE = ['left', 'centre', 'right'], THIRD = ['own third', 'middle third', 'final third'];
@@ -521,11 +526,11 @@ addEventListener('scroll', () => tip.classList.remove('on'), {passive: true});
 // ---------- the wardrobe ----------
 const KIT = {...D.match.kit, gk: {body: '#2b3138', sleeve: '#2b3138', num: '#f2f0e8'}};
 const SPOT = {G: [50, 106], RB: [86, 84], 'CD-R': [62, 90], 'CD-L': [38, 90], LB: [14, 84], RM: [64, 68], LM: [36, 68], 'AM-R': [84, 46], AM: [50, 48], 'AM-L': [16, 46], F: [50, 24]};
-const shirtSvg = (k, n, s = 1) => `<g transform="scale(${s})"><path class="outline" d="M-5 -8 L-2 -9.2 Q0 -7.4 2 -9.2 L5 -8 L9.4 -4.6 L7.2 -.6 L5 -2 L5 8.6 L-5 8.6 L-5 -2 L-7.2 -.6 L-9.4 -4.6 Z" fill="${k.body}" stroke="rgba(0,0,0,.35)" stroke-width=".4"/>
+const shirtSvg = (k, n, s = 1) => `<g transform="scale(${s})"><path class="outline" d="M-5 -8 L-2 -9.2 Q0 -7.4 2 -9.2 L5 -8 L9.4 -4.6 L7.2 -.6 L5 -2 L5 8.6 L-5 8.6 L-5 -2 L-7.2 -.6 L-9.4 -4.6 Z" fill="${k.body}" stroke="rgba(0,0,0,.35)" stroke-width=".4"/>${k.stripe ? `<path d="M-3.9 -8.6 h1.9 v17.2 h-1.9 Z M-.95 -8.1 h1.9 v16.7 h-1.9 Z M2 -8.6 h1.9 v17.2 h-1.9 Z" fill="${k.stripe}"/>` : ''}
   <path d="M-5 -8 L-9.4 -4.6 L-7.2 -.6 L-5 -2 Z M5 -8 L9.4 -4.6 L7.2 -.6 L5 -2 Z" fill="${k.sleeve}"/>${k.trim ? `<path d="M-2 -9.2 Q0 -7.4 2 -9.2" fill="none" stroke="${k.trim}" stroke-width=".7"/><path d="M-9.4 -4.6 L-7.2 -.6 M9.4 -4.6 L7.2 -.6" stroke="${k.trim}" stroke-width=".7"/>` : ''}
   <text y="3.6" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Barlow Condensed,sans-serif" fill="${k.num}">${n}</text></g>`;
 const kitOf = p => p.pos === 'G' ? KIT.gk : KIT[p.team];
-const minsOf = p => { const on = p.starter ? 0 : p.onLab ? parseInt(p.onLab) : null; if (on == null) return 0; const off = p.offLab ? parseInt(p.offLab) : 90; return Math.max(1, off - on); };
+const minsOf = p => { const on = p.starter ? 0 : p.onLab ? parseInt(p.onLab) : null; if (on == null) return 0; const off = p.offLab ? parseInt(p.offLab) : FULLM; return Math.max(1, off - on); };
 let wTeam = 'ars', wMode = 'form', wSel = null;
 const statMax = (() => { const keys = ['touches', 'comp', 'prog', 'xt', 'xg', 'regains', 'lost', 'def']; const o = {}; keys.forEach(k => o[k] = Math.max(...D.players.map(p => p[k] || 0)) || 1); return o; })();
 function card(p) {
@@ -575,9 +580,9 @@ const PV = {Corner: 'takes the corner', 'Free Kick': 'takes the free kick', 'Thr
 let lastStep = null;
 const verb = s => s.type === 'Pass' ? (s.rec ? `${s.set ? (s.set === 'Corner' ? 'corner to' : s.set === 'Throw In' ? 'throws to' : s.set.toLowerCase() + ' to') : (s.height === 'High Pass' ? 'crosses to' : 'passes to')} ${esc(s.rec)}${s.assist ? ' (assist)' : ''}` : (s.set ? PV[s.set] : s.height === 'High Pass' ? 'crosses, and it breaks loose' : 'plays it on, and it breaks loose'))
   : s.type === 'Carry' ? `carries it ${s.m} m`
-  : s.type === 'Shot' ? (s === lastStep ? `scores (${s.xg} xG)` : `shoots (${s.xg} xG), no goal`) : s.type === 'Interception' ? 'intercepts' : s.type === 'Tackle' ? 'wins a tackle' : s.type === 'Take On' ? 'takes on his man'
+  : s.type === 'Shot' ? (s === lastStep ? `scores (${(+s.xg).toFixed(2)} xG)` : `shoots (${(+s.xg).toFixed(2)} xG), no goal`) : s.type === 'Interception' ? 'intercepts' : s.type === 'Tackle' ? 'wins a tackle' : s.type === 'Take On' ? 'takes on his man'
   : s.type === 'Ball touch' ? 'gets a touch' : s.type === 'Clear' ? 'clears' : esc(s.type.toLowerCase());
-let gi = 3, si = D.goals[3].steps.length - 1, timer = null, ballAnim = 0;
+let gi = STORY.goal ?? 3, si = D.goals[gi].steps.length - 1, timer = null, ballAnim = 0;
 const maxXt = Math.max(...D.goals.flatMap(g => g.steps.map(s => s.xt)));
 const spot = (g, s) => s.to ? flip(g.team, ...s.to) : flip(g.team, ...s.from);
 function drawGoal(prevSi) {
@@ -613,7 +618,7 @@ function drawGoal(prevSi) {
   { const g = D.goals[gi], st = g.steps, xtS = st.reduce((a, q) => a + (q.xt > 0 ? q.xt : 0), 0), np = st.filter(q => q.type === 'Pass' || q.type === 'Cross').length, nc = st.filter(q => q.type === 'Carry').length;
     const si = D.shots.findIndex(q => q.team === g.team && q.out === 'Goal' && Math.abs(q.min - g.tmin) < .02), mo = typeof MO !== 'undefined' ? MO.xg.shots.find(q => q.i === si) : null;
     $('gev').innerHTML = [[`${g.secs} s`, g.pattern === 'Penalty' ? 'from the start of the move to the foul' : 'from the start of the move to the goal'], [`${st.length}`, `actions: ${np} pass${np === 1 ? '' : 'es'} and ${nc} carr${nc === 1 ? 'y' : 'ies'}`],
-      [xtS.toFixed(2), 'Expected Threat added along the way'], [`${g.xg.toFixed(2)}${mo && mo.opta != null ? ` v ${mo.ours.toFixed(2)}` : ''}`, `xG, ${D.match.xg_source === 'ours' ? 'our model' : `Opta's model${mo ? ' against ours' : ''}`}, ${g.pattern === 'Regular Play' ? 'open play' : g.pattern.toLowerCase()}`]]
+      [xtS.toFixed(2), 'Expected Threat added along the way'], [`${g.xg.toFixed(2)}${mo && mo.opta != null ? ` v ${mo.ours.toFixed(2)}` : ''}`, `xG, ${D.match.xg_source === 'ours' ? 'our model' : `${D.match.xg_source === 'statsbomb' ? 'StatsBomb' : 'Opta'}'s model${mo ? ' against ours' : ''}`}, ${g.pattern === 'Regular Play' ? 'open play' : g.pattern.toLowerCase()}`]]
       .map(([f, c]) => `<div><b>${esc(f)}</b><span>${esc(c)}</span></div>`).join(''); }
   $('gsteps').innerHTML = st.map((s, i) => `<li data-i="${i}" class="${i < si ? 'on' : i === si ? 'now' : ''}"><span class="t">${esc(s.t)}</span><span>${esc(s.player)} ${verb(s)}${s.xt > 0.005 && i <= si ? `<div class="bar" style="width:${Math.max(4, 100 * s.xt / maxXt)}%"></div>` : ''}</span><span class="v">${s.xt > 0.005 && i <= si ? '+' + s.xt.toFixed(2) : ''}</span></li>`).join('');
   const now = $('gsteps').querySelector('.now'); if (now) { const w = now.closest('.steps-wrap'); w.scrollTop = Math.max(0, now.offsetTop - w.clientHeight + now.offsetHeight + 8); }
@@ -644,7 +649,7 @@ const goalsTo = (t, tm) => shotsTo(t, tm).filter(s => s.out === 'Goal').length;
 function renderState() {
   $('cmin').textContent = T >= H1 - .05 && T <= H1 + .05 ? 'HT' : fmtMin(T);
   const reds = (D.match.reds || []).filter(c => toT(c[2]) <= T), ten = reds.map(c => ` ${NAME[c[0]]} down to ten (${c[1]}, ${c[2]}').`).join('');
-  const ht = (T >= H1 - .05 && T < H1 + .3 ? ' Half-time.' : T > H1 ? ' Second half.' : '') + ten;
+  const ht = (T >= H1 - .05 && T < H1 + .3 ? ' Half-time.' : ET && T > PER[2][0] ? ' Extra time.' : T > H1 ? ' Second half.' : '') + ten;
   $('cstate').innerHTML = `<b><img src="${MD.crest.ars}" alt="">${FULL.ars} ${goalsTo(T, 'ars')}–${goalsTo(T, 'rma')} ${FULL.rma}<img src="${MD.crest.rma}" alt=""></b>${ht}`;
 }
 function figs() {
@@ -659,14 +664,14 @@ function figs() {
 }
 
 // ---------- momentum: xG race and territory ----------
-const axisMins = (X, H, m) => [0, 15, 30, 45, 60, 75, 90].map(mm => `<text x="${X(mm <= 45 ? mm : toT(mm))}" y="${H - 8}" text-anchor="middle" font-size="13" fill="var(--mute)">${mm}'</text>`).join('');
+const axisMins = (X, H, m) => [0, 15, 30, 45, 60, 75, 90, ...(ET ? [105, 120] : [])].map(mm => `<text x="${X(toT(mm))}" y="${H - 8}" text-anchor="middle" font-size="13" fill="var(--mute)">${mm}'</text>`).join('');
 function race() {
   const svg = $('race'), W = svg.clientWidth || 800, H = Math.max(240, Math.min(340, W * .4)), m = {l: 36, r: 112, t: 16, b: 30};
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
   const X = t => m.l + (W - m.l - m.r) * t / END, YM = Math.max(2.2, ...['ars', 'rma'].map(t => D.shots.filter(s => s.team === t).reduce((a, s) => a + s.xg, 0) * 1.08)),
     Y = v => H - m.b - (H - m.t - m.b) * v / YM;
   raceGeo = {m, W};
-  let o = `<rect x="${X(45)}" y="${m.t}" width="${X(H1) - X(45)}" height="${H - m.t - m.b}" fill="rgba(242,240,232,.05)"/><text x="${(X(45) + X(H1)) / 2}" y="${m.t + 12}" text-anchor="middle" font-size="12" fill="var(--mute)">HT</text>`;
+  let o = stopBands(X, m.t, H - m.t - m.b, true);
   [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4].filter(v => v <= YM).forEach(v => o += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`);
   o += axisMins(X, H, m);
   for (const t of ['ars', 'rma']) {
@@ -689,7 +694,7 @@ function terr() {
   const mx = Math.max(...D.momentum.flatMap(b => [b[1], b[2]])), mid = m.t + (H - m.t - m.b) / 2, h = (H - m.t - m.b) / 2 - 8;
   const X = t => m.l + (W - m.l - m.r) * t / END;
   terrGeo = {m, W};
-  let o = `<rect x="${X(45)}" y="${m.t}" width="${X(H1) - X(45)}" height="${H - m.t - m.b}" fill="rgba(242,240,232,.05)"/><line x1="${m.l}" x2="${W - m.r}" y1="${mid}" y2="${mid}" stroke="var(--pl)"/>`;
+  let o = stopBands(X, m.t, H - m.t - m.b, false) + `<line x1="${m.l}" x2="${W - m.r}" y1="${mid}" y2="${mid}" stroke="var(--pl)"/>`;
   o += `<text x="${W - m.r + 8}" y="${mid - 12}" font-size="14" fill="var(--ars)" font-weight="600">${NAME.ars}</text><text x="${W - m.r + 8}" y="${mid + 22}" font-size="14" fill="var(--rma)" font-weight="600">${NAME.rma}</text>`;
   D.momentum.forEach(([t0, a, b]) => { const span = Math.min(5, END - t0), k = Math.max(0, Math.min(1, (T - t0) / span)), x = X(t0) + 1.5, bw = Math.max(2, X(t0 + span) - X(t0) - 3);
     const tipTxt = `${fmtMin(t0 + .01)} to ${fmtMin(t0 + span)}: ${NAME.ars} ${a.toFixed(2)} xT, ${NAME.rma} ${b.toFixed(2)} xT`;
@@ -746,7 +751,7 @@ $('lShot').addEventListener('click', () => { lOnlyShot = !lOnlyShot; $('lShot').
 
 // ---------- pressure ----------
 let dTeam = (STORY.focus || {}).press || 'ars';
-const WIN = [[0, 15, "0 to 15'"], [15, 30, "16 to 30'"], [30, H1, "31' to HT"], [H1, H1 + 15, "46 to 60'"], [H1 + 15, H1 + 30, "61 to 75'"], [H1 + 30, END, "76' to the end"]];
+const WIN = [[0, 15, "0 to 15'"], [15, 30, "16 to 30'"], [30, H1, "31' to HT"], [H1, H1 + 15, "46 to 60'"], [H1 + 15, H1 + 30, "61 to 75'"], ...(ET ? [[H1 + 30, PER[2][0], "76' to 90'"], [PER[2][0], END, 'Extra time']] : [[H1 + 30, END, "76' to the end"]])];
 const DEF = ['Tackle', 'Attempted tackle', 'Interception', 'Foul'];
 const ppdaOf = (t, lo, hi) => { const o = D.allp.filter(p => p[1] === other(t) && p[2] < 72 && p[0] >= lo && p[0] < hi).length, d = D.defs.filter(x => x[1] === t && x[3] > 48 && x[0] >= lo && x[0] < hi).length; return {v: o / Math.max(1, d), o, d}; };
 function ppda() {
@@ -852,6 +857,7 @@ let segWin = null;
 const winOf = () => mode === '15' ? [Math.max(0, T - 15), T] : mode === 'h1' ? [0, Math.min(T, H1)] : mode === 'h2' ? [H1, T] : mode === 'seg' && segWin ? [segWin[0], Math.min(T, segWin[1])] : [0, T];
 const winLab = () => { const [lo, hi] = winOf(); return mode === 'all' ? `by ${fmtMin(hi)}` : `from ${fmtMin(lo)} to ${fmtMin(hi)}`; };
 const netEls = {};
+const GKS = new Set(D.players.filter(p => p.pos === 'G').map(p => p.name));   // keepers are left out of the outfield shape
 function net(id, t) {
   const [lo, hi] = winOf();
   const ps = D.passes.filter(p => p[1] === t && p[0] <= hi && p[0] >= lo);
@@ -874,7 +880,7 @@ function net(id, t) {
     g.dataset.tip = `${n.name}: ${n.passes} completed passes, average spot ${Math.round(M(n.x))} m from his own goal`;
     g.innerHTML = `<circle r="${r}" fill="${col(t)}" stroke="${edge(t)}" stroke-width=".45"/><text y="1" text-anchor="middle" font-size="2.8" font-weight="700" fill="${txt(t)}">${D.nums[n.name] ?? ''}</text><text x="${r + .8}" y="${-r + .4}" font-size="2.5" fill="var(--ink)" stroke="#123426" stroke-width=".8" paint-order="stroke">${esc(n.name)}</text>`; });
   Object.entries(netEls[id]).forEach(([n, g]) => { if (!live.has(n)) { g.style.opacity = 0; g.dataset.tip = ''; } });
-  const of = nodes.filter(n => n.name !== 'Raya' && n.name !== 'Courtois');
+  const of = nodes.filter(n => !GKS.has(n.name));
   const height = of.length ? Math.round(M(of.reduce((a, n) => a + n.x, 0) / of.length)) : 0, width = of.length ? Math.round((Math.max(...of.map(n => n.y)) - Math.min(...of.map(n => n.y))) / .8 * .68) : 0;
   const top = [...L].sort((a, b) => b.n - a.n).slice(0, 2).map(l => `${l.a} and ${l.b} (${l.n})`).join(', ');
   $(id + 'c').textContent = ps.length ? `${ps.length} completed passes ${winLab()}. Outfield shape: average height ${height} m from own goal, ${width} m wide. Busiest pairs: ${top || 'none yet'}.` : 'No passes in this window yet.';
@@ -882,7 +888,8 @@ function net(id, t) {
 const setMode = m => { mode = m; setPressed(['mAll', 'm15', 'mH1', 'mH2'], {all: 'mAll', '15': 'm15', h1: 'mH1', h2: 'mH2'}[m] || ''); net('netf', 'ars'); net('netr', 'rma'); };
 
 // ---------- tactical changes ----------
-const SEG = STORY.segs.map(([a, b, l]) => [a === 'h1' ? H1 : a === 0 ? 0 : toT(a), b === 'h1' ? H1 : b === 'end' ? END : toT(b), l]);
+const segT = v => v === 'h1' ? H1 : v === 'end' ? END : v === 'et' ? PER[2][0] : v === 0 ? 0 : toT(v);   // 'et': the start of extra time
+const SEG = STORY.segs.map(([a, b, l]) => [segT(a), segT(b), l]);
 function segs() {
   const cur = SEG.findIndex(([lo, hi]) => T > lo && T <= hi + .01);
   const met = (t, lo, hi) => { hi = Math.min(hi, T); if (hi <= lo) return null; const mins = hi - lo;
@@ -997,7 +1004,7 @@ if (HAS_XG) $('xgplot').addEventListener('click', e => { const g = e.target.clos
 // ---------- VAEP ----------
 const VA = MO.vaep.actions;   // [t, lab, team, player, label, result, x0, y0, x1, y1, value, offence, defence]
 let vTeam = 'both', vMode = 'tot', vSel = null, vAct = null, vShots = false;
-const isShot = a => a[4] === 'Shot' || a[4] === 'Goal';
+const isShot = a => a[4] === 'Shot' || a[4] === 'Goal' || a[4] === 'Penalty scored' || a[4] === 'Penalty missed';
 const VUSE = a => vShots || !isShot(a);
 const PL = Object.fromEntries(D.players.map(p => [p.name, p]));
 const played = n => { const p = PL[n]; if (!p) return 0; const on = p.starter ? 0 : (p.on ?? null); if (on == null) return 0; const off = p.off ?? END; return Math.max(0, Math.min(T, off) - on); };

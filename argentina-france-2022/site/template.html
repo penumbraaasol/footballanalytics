@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argentina 3–3 France match analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>__CSS__</style>
+<style>:root{--ars:#75aadb;--ars-ink:#0d2219}</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Sections">
+  <a href="#top">Line-ups</a><a href="#goals">The goals</a><a href="#numbers">Numbers</a><a href="#momentum">Momentum</a><a href="#losses">Losing the ball</a><a href="#pressure">Pressure</a><a href="#regains">Forcing turnovers</a><a href="#lines">Through the lines</a><a href="#width">Width</a><a href="#shape">Shape</a><a href="#changes">Tactical changes</a><a href="#shots">Shots and chances</a><a href="#vaep">Action values</a><a href="#verdict">Verdict</a>
+</nav>
+<div class="clock" role="group" aria-label="Match clock">
+ <div class="in">
+  <button class="go" id="cplay">Play</button>
+  <span class="min" id="cmin">120+5'</span>
+  <button class="stp" id="cback" aria-label="Back one minute">−1'</button>
+  <input type="range" id="ct" min="0" max="141" step="0.25" value="141" aria-label="Match time">
+  <button class="stp" id="cfwd" aria-label="Forward one minute">+1'</button>
+  <span class="state" id="cstate"></span>
+ </div>
+</div>
+
+<section class="band" id="top">
+ <div class="wrap top">
+  <div>
+   <div class="spec"><span class="spec-l">Built in Python</span><div><i>Modelling</i>XGBoost, scikit-learn, socceraction (VAEP)</div><div><i>Data</i>pandas, statsbombpy, DuckDB, PyArrow</div><div><i>Graphics</i>JavaScript, SVG, Pillow</div></div>
+   <div class="kicker"><img data-crest="ucl" alt="FIFA World Cup"><span>World Cup final, 18 December 2022, Lusail Stadium</span></div>
+   <div class="board" id="board" aria-label="Final score: Argentina 3, France 3 after extra time; Argentina won 4–2 on penalties">
+    <div class="club"><img data-crest="ars" alt="Argentina flag"><strong>Argentina</strong><ul data-team="ars"></ul></div>
+    <div class="mid"><b>3 – 3</b><span>After extra time</span><span>Argentina won 4–2 on penalties</span></div>
+    <div class="club"><img data-crest="rma" alt="France flag"><strong>France</strong><ul data-team="rma"></ul></div>
+   </div>
+   <h1>In control for 80 minutes, level in two, champions on penalties</h1>
+   <p class="lede">Argentina beat France 4–2 on penalties after a 3–3 draw in Lusail. For 80 minutes the final went to plan: Messi's penalty and a ten-second counter finished by Di María made it 2–0, and France did not have a shot until the 68th minute. Mbappé then scored twice in under two minutes, Messi put Argentina back in front in extra time and Mbappé's second penalty forced a shoot-out, where Martínez saved from Coman and Tchouaméni missed. This report sets out how Argentina controlled the final, why the lead slipped, and what to keep for the next tournament.</p>
+   <div class="facts"><div><b>6 v 0</b><span>shots in the first half, Argentina against France</span></div><div><b>68'</b><span>France's first shot of the match</span></div><div><b>1.01</b><span>France xG from the 80th minute to the end of normal time, from four shots</span></div></div>
+  </div>
+  <div class="wardrobe" aria-label="Starting line-ups">
+   <div class="head">
+    <div class="tabs" role="group" aria-label="Choose a team" style="margin:0"><button id="wArs" aria-pressed="true"><img class="sw" data-crest="ars" alt="">Argentina</button><button id="wRma" aria-pressed="false"><img class="sw" data-crest="rma" alt="">France</button></div>
+    <div class="tabs" role="group" aria-label="Shirt positions" style="margin:0"><button id="wForm" aria-pressed="true">Line-up</button><button id="wAvg" aria-pressed="false">Where they played</button></div>
+   </div>
+   <p class="sub" id="wsub"></p>
+   <div class="wgrid">
+    <svg id="wboard" viewBox="0 0 100 120" role="img" aria-label="Starting eleven in formation" style="background:#123426;border-radius:8px"></svg>
+    <div class="card" id="wcard" aria-live="polite"></div>
+   </div>
+   <div class="rail"><div class="hangers" id="wbench" role="list" aria-label="Substitutes"></div></div>
+   <p class="cap" id="wcap" style="margin-top:6px">Starting line-ups and substitutes, with each player's figures for the match.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="goals">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Goal build-ups</div><h2>Three goals came from turnovers and three from penalties</h2></div>
+  <p class="mute">Argentina's two goals from open play were both in the net within 12 seconds of the move starting, and so was Mbappé's volley. The other three were penalties. Each line is one action, and the yellow bar is the Expected Threat it added.</p></div>
+  <div class="tabs" id="gtabs" role="group" aria-label="Choose a goal"></div>
+  <div class="goalgrid">
+   <div>
+    <svg class="pitch" id="gpitch" viewBox="-3 -3 126 86" role="img" aria-label="Pitch showing the selected goal's build-up"></svg>
+    <div class="ctrl">
+      <button id="prev" aria-label="Previous action">Back</button>
+      <button id="play">Play move</button>
+      <button id="next" aria-label="Next action">Next</button>
+      <span class="count" id="gcount"></span>
+    </div>
+    <div class="key"><span><i style="background:var(--ink)"></i>Pass</span><span><i style="border:2px dashed var(--ink);background:transparent"></i>Carry</span><span><i style="background:var(--gold)"></i>Shot</span><span>The scoring side always attacks to the right</span></div>
+   </div>
+   <div>
+    <h3 id="gtitle"></h3>
+    <div class="steps-wrap" style="margin-top:12px"><ol class="steps" id="gsteps"></ol></div>
+   </div>
+  </div>
+  <div class="five" id="gfive"><div><h3><span>1</span>What happened</h3><p id="gwhat"></p></div><div><h3><span>2</span>Why it happened</h3><p id="gwhy"></p></div><div><h3><span>3</span>The evidence</h3><div class="facts" id="gev"></div></div><div><h3><span>4</span>How it affected the game</h3><p id="geff"></p></div><div><h3><span>5</span>For Argentina</h3><p id="gstop"></p></div></div>
+ </div>
+</section>
+
+<section class="band" id="numbers">
+ <div class="wrap">
+  <div class="sec-head"><h2>Twice as many shots, and 63% of the passes into the final third</h2>
+  <p class="mute">Argentina first, France second. Figures follow the match clock; the bottom row is the full match.</p></div>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band alt" id="momentum">
+ <div class="wrap">
+  <div class="sec-head"><h2>France did not shoot until the 68th minute, then scored twice in two minutes</h2>
+  <p class="mute">Argentina had 1.29 xG before half-time and France none. After Di María went off on 64 minutes, France's Expected Threat per ten minutes rose from 0.12 to 0.30. Top: cumulative expected goals. Bottom: Expected Threat added in each five-minute spell, Argentina above the line and France below.</p></div>
+  <svg id="race" role="img" aria-label="Cumulative xG for both teams" style="touch-action:pan-y"></svg>
+  <svg id="terr" role="img" aria-label="Expected Threat added by each team in five-minute spells" style="touch-action:pan-y;margin-top:26px"></svg>
+  <p class="cap" id="terrcap"></p>
+     <div class="sowhat three"><div><h3>What happened</h3><p>Argentina led 6–0 on shots and 1.29–0.00 on xG at half-time. France's first shot came on 68 minutes; from the 80th minute to the end of normal time they had four shots worth 1.01 xG and scored twice. Extra time was level on chances, 1.14 xG to 1.12, and the final went to penalties.</p></div><div><h3>Why</h3><p>For the first hour Argentina kept the ball high and won it back quickly. After Di María went off, their attack lost its outlet on the left and France began to find Mbappé: France's Expected Threat per ten minutes went from 0.12 before the change to 0.30 in the 15 minutes after it.</p></div><div><h3>For Argentina</h3><p>The first 64 minutes are the template. The drop after them is the part to plan for: when Di María comes off, a replacement who can still carry the ball down the left keeps France's right side busy defending.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>17 of 28</b><span>five-minute spells in which Argentina added more Expected Threat</span></div><div><b>1.29 v 0.00</b><span>xG before half-time, Argentina against France</span></div><div><b>0.12 → 0.30</b><span>France's Expected Threat per ten minutes before and after Di María went off</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="losses">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Ball losses</div><h2>Argentina rarely lost the ball where it hurt; France lost it 45 times</h2></div>
+  <div><p class="mute">Argentina lost the ball 31 times, nine of them in their own third, and two of those losses led to a France shot. France lost it 45 times, and ten of their losses led to an Argentina shot, the move for Di María's goal among them. Gold rings mark losses that led to a shot by the other side; filled gold dots led to a goal.</p></div></div>
+  <div class="mode" role="group" aria-label="Whose ball losses"><button id="lArs" aria-pressed="true">Argentina losing it</button><button id="lRma" aria-pressed="false">France losing it</button><button id="lShot" aria-pressed="false">Only those that led to a shot</button></div>
+  <div class="wide-narrow">
+   <div><svg class="pitch" id="lossmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of ball losses"></svg>
+    <div class="readout" id="lossread" aria-live="polite"></div></div>
+   <div><h3>Where the ball was lost</h3><div class="rows" id="lossz" style="margin-top:10px"></div>
+    <h3 style="margin-top:24px">How it was lost</h3><div class="rows" id="lossh" style="margin-top:10px"></div></div>
+  </div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>Argentina lost the ball 31 times, nine in their own third, and only two of those losses led to a France shot. Most were passes cut out, 20 of the 31. France lost it 45 times; ten led to an Argentina shot and one, Upamecano's pass on 36 minutes, to Di María's goal.</p></div><div><h3>Why</h3><p>Argentina kept the ball in short chains through Otamendi, Romero, Enzo and De Paul, and rarely played into pressure near their own goal. France, chasing the game, lost it higher up with players committed forward.</p></div><div><h3>For Argentina</h3><p>The low-risk build-up worked and is worth keeping. The costliest loss came elsewhere: Coman took the ball off Messi in midfield on 81 minutes, less than two minutes after France's penalty, and that move is in the goal build-ups above.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>31 v 45</b><span>ball losses, Argentina against France</span></div><div><b>2 of 31</b><span>Argentina losses that led to a France shot</span></div><div><b>10 of 45</b><span>France losses that led to an Argentina shot, one of them to a goal</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="pressure">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Pressing</div><h2>Argentina pressed hardest at the start of each half</h2></div>
+  <div><p class="mute">Argentina allowed only 7.7 passes per defensive action in the first 15 minutes and 8.9 straight after half-time. Before the break they won the ball back a median 21 seconds after losing it; after it, 53. Left: passes allowed per defensive action by spell; lower means more pressing. Right: where each defensive action happened, first half faded.</p></div></div>
+  <div class="two">
+   <div><svg id="ppda" role="img" aria-label="PPDA by spell for both teams"></svg></div>
+   <div><div class="mode" role="group" aria-label="Whose defensive actions"><button id="dArs" aria-pressed="true">Argentina defending</button><button id="dRma" aria-pressed="false">France defending</button></div>
+    <svg class="pitch" id="defmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of defensive actions"></svg><p class="cap" id="defcap"></p></div>
+  </div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>Argentina's press was strongest in the opening 15 minutes, at 7.7 passes allowed per defensive action, and again from 46 to 60 minutes, at 8.9. Their median defensive action came 51 metres from their own goal in the first half and 41 in extra time; France's dropped from 50 to 32.</p></div><div><h3>Why</h3><p>Pressing early in each half kept France in their own half while Argentina built the lead. Over 120 minutes both sides dropped deeper, and between the 46th and 79th minutes France had 57% of the passes.</p></div><div><h3>For Argentina</h3><p>Make the early-half press the default and manage what it costs: the time to win the ball back rose from 21 seconds before the break to 53 after it. Fresh legs in midfield before the hour, rather than after the equaliser, would keep the press going for longer.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>7.7</b><span>passes Argentina allowed per defensive action in the first 15 minutes</span></div><div><b>21 s → 53 s</b><span>Argentina's median time to win the ball back, first half then the rest of the match</span></div><div><b>51 m → 41 m</b><span>height of Argentina's median defensive action, first half then extra time</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="regains">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Ball recoveries</div><h2>Argentina won the ball deeper, and turned it into 11 shots</h2></div>
+  <div><p class="mute">Argentina won the ball back 47 times, a median 30 metres from their own goal, and 11 of those regains ended in a shot. France won it 57 times, a median 40 metres out, and two led to a shot. Gold marks a regain that led to a shot; the dashed line is the median.</p></div></div>
+  <div class="two">
+   <figure style="margin:0"><h3>Argentina</h3><svg class="pitch" id="winf" viewBox="-3 -3 126 86" role="img" aria-label="Where Argentina won the ball" style="margin-top:10px"></svg><p class="cap" id="winfc"></p><div class="rows" id="winfh"></div></figure>
+   <figure style="margin:0"><h3>France</h3><svg class="pitch" id="winr" viewBox="-3 -3 126 86" role="img" aria-label="Where France won the ball" style="margin-top:10px"></svg><p class="cap" id="winrc"></p><div class="rows" id="winrh"></div></figure>
+  </div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>Argentina's regains led to a shot 11 times out of 47, France's twice out of 57. Two of Argentina's goals began with a regain: Di María's on 36 minutes, after Upamecano's pass was cut out, and Messi's on 108, after Paredes won the ball in midfield.</p></div><div><h3>Why</h3><p>Argentina defended in a compact block around halfway and broke at once, with Messi, Mac Allister and Álvarez running into the space France left behind. France won the ball higher but rarely had runners ready to use it.</p></div><div><h3>For Argentina</h3><p>The first passes after a regain are the weapon. Both open-play goals were in the net within 12 seconds of winning the ball, each through four or more passes. Keeping two runners ahead of the ball when defending in a block is what makes that possible.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>11 of 47</b><span>Argentina regains that led to a shot; France's were 2 of 57</span></div><div><b>30 m</b><span>median distance from Argentina's goal of their regains; France's was 40 m</span></div><div><b>10 s and 12 s</b><span>from the first pass to the goal for Di María's and Messi's open-play goals</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="lines">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Playing through the lines</div><h2>Messi found the space between France's lines more than anyone</h2></div>
+  <div><p class="mute">Argentina received the ball between France's lines 35 times, 11 before half-time and 24 after it, Messi 11 times and Mac Allister seven. France did so 23 times, Mbappé six. Arrows are sized by completed open-play passes through the left, centre and right of each third.</p></div></div>
+  <div class="mode" role="group" aria-label="Which team"><button id="tArs" aria-pressed="true">Argentina</button><button id="tRma" aria-pressed="false">France</button></div>
+  <div class="wide-narrow">
+   <svg class="pitch" id="linemap" viewBox="-3 -3 126 86" role="img" aria-label="Passes between thirds of the pitch"></svg>
+   <div><div class="rows" id="linerows"></div><h3 style="margin-top:22px">Most passes into a more advanced third</h3><div class="rows" id="lineplayers" style="margin-top:10px"></div></div>
+  </div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>Argentina moved the ball from their own third into midfield 58 times and from midfield into the final third 34 times. Messi was the main receiver between the lines, with 11 of Argentina's 35 receptions there, and added the most Expected Threat on the pitch, 0.48.</p></div><div><h3>Why</h3><p>Messi dropped off the right into the space in front of France's centre-backs, and De Paul found him there more than anyone: 26 passes between the two, the second-busiest pair in the team after the centre-backs.</p></div><div><h3>For Argentina</h3><p>Keep De Paul to Messi as the main route forward. Only 8 of Argentina's 34 passes into the final third went through the centre, so the space between the lines comes from Messi coming short rather than from passes through the middle.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>35 v 23</b><span>receptions between the lines, Argentina against France</span></div><div><b>11</b><span>of them by Messi, the most on the pitch</span></div><div><b>26</b><span>passes between De Paul and Messi</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="width">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Width</div><h2>Argentina attacked down Di María's side; after the 64th minute France came down Mbappé's</h2></div>
+  <div><p class="mute">Before Di María went off, 7 of Argentina's 16 completed passes into the final third came down the left, and he received five of the 16. After it, France sent 10 of their 20 entries down their left, Mbappé's side. Left: every cross, gold where it reached a teammate. Right: completed passes into the final third by lane.</p></div></div>
+  <div class="mode" role="group" aria-label="Which team's crosses"><button id="cArs" aria-pressed="true">Argentina crosses</button><button id="cRma" aria-pressed="false">France crosses</button></div>
+  <div class="wide-narrow">
+   <svg class="pitch" id="crossmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of crosses"></svg>
+   <div><h3>Into the final third, by lane</h3><div class="rows" id="lanes" style="margin-top:10px"></div><p class="cap" id="crosscap"></p></div>
+  </div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>Argentina's attack leaned left in the first hour, through Di María, who won the first penalty and scored the second goal. After he went off on 64 minutes Argentina's entries moved to the right, and France's moved to their left, where Mbappé played: four entries there before the change and ten after it.</p></div><div><h3>Why</h3><p>Di María gave Argentina pace and width on the left, which kept France's right side defending. Without him that flank went quiet, and France could commit more players to the other side.</p></div><div><h3>For Argentina</h3><p>Two points to prepare. Keep a ball-carrier on the left after Di María comes off, so France's right side stays busy; and give Molina help against Mbappé on the other flank, where France's attacks went after the change.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>5 of 16</b><span>Argentina passes into the final third received by Di María before he went off</span></div><div><b>4 → 10</b><span>France entries down their left, before and after the 64th minute</span></div><div><b>6 of 17</b><span>Argentina crosses that found a teammate; France's were 1 of 7</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="shape">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Team shape</div><h2>Argentina's block narrowed after the break while France stretched to chase the game</h2></div>
+  <div><p class="mute">The width of Argentina's defensive actions fell from about 40 metres in the first half to 33 after it, while France's grew from 36 to 47. Each player sits at the average position of his passes and receptions, sized by passes made, with lines joining regular passing pairs.</p></div></div>
+  <div class="mode" role="group" aria-label="Time window"><button id="mAll" aria-pressed="true">Kick-off to clock</button><button id="m15" aria-pressed="false">Last 15 minutes</button><button id="mH1" aria-pressed="false">First half</button><button id="mH2" aria-pressed="false">Second half</button></div>
+  <div class="two">
+   <figure style="margin:0"><h3>Argentina</h3><svg class="pitch" id="netf" viewBox="-3 -3 126 86" role="img" aria-label="Argentina passing network" style="margin-top:10px"></svg><p class="cap" id="netfc"></p></figure>
+   <figure style="margin:0"><h3>France</h3><svg class="pitch" id="netr" viewBox="-3 -3 126 86" role="img" aria-label="France passing network" style="margin-top:10px"></svg><p class="cap" id="netrc"></p></figure>
+  </div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>Argentina defended narrower as the match went on, from about 40 metres wide to 33, while France's block stretched from 36 to 47 as they chased the game. On the ball both sides pushed up a little: Argentina's average height rose from 52 metres to 55 after half-time, France's from 55 to 57.</p></div><div><h3>Why</h3><p>Ahead for most of the match, Argentina tucked in to protect the centre and let France have the flanks. France, behind, pushed their full-backs on and left space across their back line.</p></div><div><h3>For Argentina</h3><p>The narrow block held: France had two shots between half-time and the 79th minute. The risk is the ball played wide and in behind, as when Kolo Muani ran onto Mbappé's pass to win the first penalty; the full-back on that side needs cover from the nearest midfielder.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>40 m → 33 m</b><span>width of Argentina's defensive actions, first half then the rest of the match</span></div><div><b>36 m → 47 m</b><span>the same for France</span></div><div><b>2</b><span>France shots between half-time and the 79th minute</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="changes">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Tactical changes</div><h2>France changed early; the game turned after Argentina's first change</h2></div>
+  <div><p class="mute">Deschamps replaced Giroud and Dembélé on 41 minutes and made two more changes on 71; Scaloni's first change was Acuña for Di María on 64. Each column is one phase of the match.</p></div></div>
+  <div class="mode" role="group" aria-label="Choose a period" id="segbtns"></div>
+  <div class="tscroll"><table class="seg" id="segtable"></table></div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>France's early changes did not bring shots straight away: two between half-time and the 79th minute. From the 80th minute to the end of normal time they had four shots worth 1.01 xG to Argentina's two worth 0.07. In extra time Argentina were on top again, eight shots to four, after Lautaro and Paredes came on at 102 minutes.</p></div><div><h3>Why</h3><p>Acuña for Di María made Argentina more solid on the left but took away their main outlet. Lautaro and Paredes gave them a runner in behind and a passer in midfield again: Lautaro had four shots after coming on and Paredes won the ball for the third goal.</p></div><div><h3>For Argentina</h3><p>The extra-time changes worked; the change on 64 minutes is the one to review. Protecting a two-goal lead by taking off the most dangerous attacker handed France the initiative.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>4 v 2</b><span>shots from the 80th minute to the end of normal time, France against Argentina</span></div><div><b>1.01 v 0.07</b><span>xG in that spell</span></div><div><b>8 v 4</b><span>shots in extra time, Argentina against France</span></div></div></details>
+ </div>
+</section>
+
+<section class="band alt" id="shots">
+ <div class="wrap">
+  <div class="sec-head"><h2>Argentina took 19 shots outside the penalties, France eight</h2>
+  <p class="mute">Leaving out penalties, Argentina's 19 shots were worth 1.98 xG and France's eight 0.71. Both sides shot from an average of 16 metres. Circles are sized by xG; filled circles were on target and ringed circles are goals.</p></div>
+  <svg class="pitch" id="shotmap" viewBox="-3 -3 126 86" role="img" aria-label="Shot map for both teams"></svg>
+  <p class="cap" id="shotcap"></p>
+  <div class="two" style="margin-top:34px">
+   <figure style="margin:0"><h3>Passes that led to a shot</h3><svg class="pitch" id="chmap" viewBox="-3 -3 126 86" role="img" aria-label="Map of passes that led to shots" style="margin-top:10px"></svg><div class="key"><span><i style="background:var(--ars)"></i>Argentina, attacking left</span><span><i style="background:var(--rma)"></i>France, attacking right</span><span><i style="background:var(--gold)"></i>Assist for a goal</span></div></figure>
+   <figure style="margin:0"><h3>Expected Threat added, Argentina</h3><div class="rows" id="xtf" style="margin-top:10px"></div><h3 style="margin-top:26px">Expected Threat added, France</h3><div class="rows" id="xtr" style="margin-top:10px"></div></figure>
+  </div>
+     <div class="sowhat three"><div><h3>What happened</h3><p>Argentina out-shot France 20 to 10, and 19 to 8 without penalties, with non-penalty xG of 1.98 against 0.71. France's best chance outside the penalties came last: Kolo Muani's shot at 120+3, worth 0.28 xG, saved by Martínez.</p></div><div><h3>Why</h3><p>Argentina created from short combinations around the box and from regains. France leaned on Mbappé, who took six of their ten shots and scored three.</p></div><div><h3>For Argentina</h3><p>The volume of chances is a strength to keep: 20 shots in a final. Finishing the big ones was the gap. Lautaro's four extra-time shots were worth 0.58 xG without a goal, and a 2–0 lead with that many chances is one to close out.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>1.98 v 0.71</b><span>xG without penalties, Argentina against France</span></div><div><b>6 of 10</b><span>France shots taken by Mbappé</span></div><div><b>0.28</b><span>xG of Kolo Muani's chance at 120+3, saved by Martínez</span></div></div></details>
+ </div>
+</section>
+
+
+<section class="band" id="vaep">
+ <div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Every action valued</div><h2>Leave the goals out and Mac Allister was the most valuable player on the pitch</h2></div>
+  <div><p class="mute">VAEP values every action by how much it raised the team's chance of scoring, minus its chance of conceding, using models trained on 1.18 million actions from 575 matches. Values leave shots out unless stated, to isolate how chances were created.</p></div></div>
+  <div class="mode" role="group" aria-label="Which players"><button id="vBoth" aria-pressed="true">Both teams</button><button id="vArs" aria-pressed="false">Argentina</button><button id="vRma" aria-pressed="false">France</button><span style="width:14px"></span><button id="vTot" aria-pressed="true">Total</button><button id="v90" aria-pressed="false">Per 90 minutes</button><span style="width:14px"></span><button id="vWith" aria-pressed="false">Shots included</button><button id="vNo" aria-pressed="true">Shots left out</button></div>
+  <div class="wide-narrow">
+   <div><svg class="pitch" id="vmap" viewBox="-3 -3 126 86" role="img" aria-label="The selected player's actions, coloured by value"></svg>
+    <div class="key"><span><i style="background:var(--gold)"></i>Added value</span><span><i style="background:#8d9a92"></i>Lost value</span><span>Thicker means more</span></div><p class="cap" id="vcap"></p></div>
+   <div><div class="rows vr" id="vrows"></div></div>
+  </div>
+  <div class="two" style="margin-top:30px">
+   <div><h3>The most valuable actions</h3><div class="chips" id="vtop" style="margin-top:10px"></div></div>
+   <div><h3>The most costly actions</h3><div class="chips" id="vlow" style="margin-top:10px"></div></div>
+  </div>
+    <div class="sowhat three"><div><h3>What happened</h3><p>Without shots, Mac Allister (+0.44) and Messi (+0.40) were the most valuable players on the pitch, ahead of Lloris (+0.30). The costliest actions were the three that gave away penalties: Montiel's handball (−0.70), Otamendi's foul on Kolo Muani (−0.57) and Dembélé's on Di María (−0.50).</p></div><div><h3>Why</h3><p>Mac Allister's value came from the pass that made Di María's goal and from defending in midfield. Messi's came from carrying the ball forward and the most progressive passes in the match, 20.</p></div><div><h3>For Argentina</h3><p>Mac Allister's two-way role is one to build around. Both penalties Argentina gave away came after the 79th minute, with the team defending deeper and tiring, which points back to protecting the lead with the ball.</p></div></div><details class="ev"><summary>See the evidence</summary><div class="facts"><div><b>+0.44</b><span>Mac Allister's value without shots, the most on the pitch</span></div><div><b>+0.40</b><span>Messi, second</span></div><div><b>−0.70</b><span>Montiel's handball for the third France penalty, the costliest action of the match</span></div></div></details>
+ </div>
+</section>
+
+<section class="band" id="verdict">
+ <div class="wrap">
+  <h2>The verdict</h2>
+  <div class="five"><div><h3><span>1</span>What happened</h3><p>Argentina beat France 4–2 on penalties after a 3–3 draw. They led 2–0 for 44 minutes, conceded twice in under two minutes, went ahead again in extra time and were pegged back by Mbappé's second penalty.</p></div><div><h3><span>2</span>Why it happened</h3><p>Argentina controlled the first 64 minutes with an early press, short passing through midfield and Di María's runs on the left. After he went off, France found Mbappé, and Argentina gave away two penalties defending deep.</p></div><div><h3><span>3</span>The evidence</h3><div class="facts"><div><b>1.29 v 0.00</b><span>xG before half-time</span></div><div><b>20 v 10</b><span>shots in the match</span></div><div><b>0.12 → 0.30</b><span>France's Expected Threat per ten minutes after the 64th minute</span></div><div><b>2 of 3</b><span>penalties in the match given away by Argentina</span></div></div></div><div><h3><span>4</span>How it affected the game</h3><p>The lead was big enough to win the final in 90 minutes and was not held. The extra-time changes and Martínez's saves, from Kolo Muani at 120+3 and from Coman in the shoot-out, won it back.</p></div><div><h3><span>5</span>Recommendations</h3><ol class="reclist"><li><span>1</span><div><b>Keep the first-hour plan.</b> Argentina had 1.29 xG and France none at half-time, with a press that allowed 7.7 passes per defensive action in the first 15 minutes. It is the base the title was built on.</div></li><li><span>2</span><div><b>Protect a lead with the ball.</b> After Di María went off on 64 minutes, France's Expected Threat per ten minutes went from 0.12 to 0.30. Keeping a ball-carrier on the left would have kept France's right side defending.</div></li><li><span>3</span><div><b>A plan for Mbappé's side.</b> France's entries into the final third down their left went from four before the 64th minute to ten after it, and Mbappé took six of France's ten shots. Cover for the right-back from the nearest midfielder is worth preparing.</div></li><li><span>4</span><div><b>Stay composed after conceding.</b> France's equaliser came less than two minutes after their penalty, from Messi losing the ball in midfield. A spell of simple possession after conceding gives the team time to reset.</div></li></ol></div></div>
+ </div>
+</section>
+
+<div id="tip" role="status"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script id="media" type="application/json">__MEDIA__</script>
+<script id="models" type="application/json">__MODELS__</script>
+<script id="story" type="application/json">{"goal": 1, "why": [["Mac Allister found Álvarez in front of the box, Álvarez played Di María in on the left, and Di María went past Dembélé, who brought him down. Messi sent Lloris the wrong way from the spot.", "Di María was one against one on the left with Dembélé, France's right winger, the player tracking him. One touch past him was enough to win the penalty.", "1–0 after 23 minutes. France had not had a shot and would not have one until the 68th minute.", "Repeat: Di María isolated on France's right. He received five of Argentina's 16 passes into the final third before he went off."], ["Upamecano's pass was cut out in Argentina's half, and Molina, Mac Allister, Messi and Álvarez took the ball upfield in four passes, Messi's first time. Álvarez found Mac Allister on the right, and his pass across the box put Di María in on the left. Ten seconds from the first pass to the goal.", "France lost the ball with players committed forward, and Argentina's first passes went into the space behind them. Di María arrived on the far side to finish.", "2–0 after 36 minutes. Deschamps took off Giroud and Dembélé five minutes later.", "Repeat: the counter in four or five passes. Argentina had the ball in France's box ten seconds after winning it, with the far winger arriving late."], ["Camavinga found Mbappé on the left, Mbappé played Kolo Muani in behind, and Otamendi pulled Kolo Muani down in the box. Mbappé scored the penalty.", "Mbappé's pass went into the space beyond Argentina's back line, and Otamendi, chasing Kolo Muani, had no cover.", "2–1 on 80 minutes, and France scored again less than two minutes later.", "Stop: the pass in behind on France's left. Argentina had held France to 0.15 xG until then, and the foul turned one run into a penalty."], ["Coman took the ball off Messi in midfield, Rabiot found Mbappé on the left, and Mbappé's one-two with Thuram ended in a volley. Twelve seconds from the tackle to the goal.", "Argentina were still regrouping after the penalty, and Messi lost the ball in midfield with teammates ahead of it.", "2–2 with nine minutes of normal time left. France had scored twice from their third and fourth shots of the match.", "Stop: losing the ball in midfield straight after conceding. The goal came before Argentina had settled again."], ["Paredes won the ball back in midfield, Montiel found Lautaro, and a passing move between Lautaro, Messi and Enzo ended with Lautaro's shot saved by Lloris. Messi scored from the rebound.", "Lautaro, on at 102 minutes, gave Argentina a runner in behind France's centre-backs, and Messi followed his shot in.", "3–2 on 108 minutes, with 12 minutes of extra time left.", "Repeat: Lautaro's runs in behind. He had four shots after coming on, the most by any player in extra time."], ["France's corner was cleared to Mbappé on the edge of the box, and his shot struck Montiel's arm. Mbappé scored the penalty for his hat-trick.", "France won the second ball after the corner was cleared, and the shot hit Montiel's arm as he turned to block it.", "3–3 two minutes from the end of extra time. Argentina won the shoot-out 4–2.", "Stop: the second ball at the edge of the box after a corner. A player in that zone at every defensive corner closes the space Mbappé shot from."]], "segs": [[0, "h1", "Kick-off to half-time"], ["h1", 79, "46' to 79'"], [79, "et", "80' to the end of normal time"], ["et", "end", "Extra time"]]}</script>
+<script>__JS__</script>
+</body>
+</html>

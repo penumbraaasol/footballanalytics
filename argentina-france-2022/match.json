@@ -1,0 +1,76 @@
+{
+ "slug": "argentina-france-2022",
+ "sb_match": 3869685,
+ "dir": "data/raw",
+ "out": "data/argentina_france_2022.json",
+ "teams": {
+  "202": "ars",
+  "478": "rma"
+ },
+ "sb_teams": {
+  "Argentina": "ars",
+  "France": "rma"
+ },
+ "short": {
+  "Alexis Mac Allister": "Mac Allister",
+  "Ángel Di María": "Di María",
+  "Rodrigo De Paul": "De Paul",
+  "Enzo Fernández": "Enzo",
+  "Emiliano Martínez": "E. Martínez",
+  "Lautaro Martínez": "Lautaro",
+  "Theo Hernández": "Theo",
+  "Lucas Hernández": "L. Hernández",
+  "Randal Kolo Muani": "Kolo Muani",
+  "Kingsley Coman": "Coman",
+  "Eduardo Camavinga": "Camavinga",
+  "Marcus Thuram": "Thuram"
+ },
+ "match": {
+  "date": "2022-12-18",
+  "home": "Argentina",
+  "away": "France",
+  "score": [
+   3,
+   3
+  ],
+  "pens": [
+   4,
+   2
+  ],
+  "venue": "Lusail Stadium",
+  "competition": "World Cup final",
+  "coaches": {
+   "ars": "Lionel Scaloni",
+   "rma": "Didier Deschamps"
+  },
+  "short": {
+   "ars": "Argentina",
+   "rma": "France"
+  },
+  "reds": [],
+  "kit": {
+   "ars": {
+    "body": "#f6f6f2",
+    "sleeve": "#f6f6f2",
+    "stripe": "#75aadb",
+    "num": "#1b1b1b"
+   },
+   "rma": {
+    "body": "#1c2a52",
+    "sleeve": "#1c2a52",
+    "num": "#f2f0e8",
+    "trim": "#c9a646"
+   }
+  },
+  "kitnote": {
+   "ars": "Argentina in their sky-blue and white stripes.",
+   "rma": "France in navy."
+  }
+ },
+ "models": "data/argentina_france_2022_models.json",
+ "media": "data/argentina_france_2022_media.json",
+ "espn": {
+  "league": "fifa.world",
+  "event": 633850
+ }
+}
